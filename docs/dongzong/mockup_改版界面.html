@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1896 改版界面示意</title>
+<style>
+  :root{--dark:#2c1810;--mid:#5d4037;--gold:#d4a574;--gold-l:#e6c9a8;--txt:#f5f0e8;--txt2:#c4b5a0;--ok:#7fb069;--no:#d9725b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:19px}
+  body{background:#1a0f0a;color:var(--txt);font-family:'Noto Serif SC',Georgia,serif;padding:24px 16px}
+  h1{color:var(--gold);font-size:1.5rem;text-align:center;margin-bottom:6px}
+  .lead{color:var(--txt2);text-align:center;margin-bottom:24px;font-size:.95rem}
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .tabs button{background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 16px;border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer}
+  .tabs button.on{background:var(--gold);color:var(--dark)}
+  .screen{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border:2px solid var(--gold);border-radius:12px;overflow:hidden;
+    background:url(../../assets/backgrounds/10_biak_na_bato.jpg) center/cover}
+  .screen::before{content:"";position:absolute;inset:0;background:rgba(20,10,6,.55)}
+  .hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:10px 18px;font-weight:700;color:var(--gold);
+    background:linear-gradient(rgba(44,24,16,.9),transparent);z-index:2}
+  .card{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:min(780px,90%);max-height:76%;overflow:auto;
+    background:rgba(44,24,16,.96);border:2px solid var(--gold);border-radius:12px;padding:18px 24px;z-index:2}
+  .card h2{color:var(--gold);font-size:1.25rem;margin-bottom:10px}
+  .row{display:flex;gap:10px;margin:8px 0;line-height:1.55;font-size:1.05rem}
+  .row b{flex:none;color:var(--gold-l)}
+  .tb{background:rgba(212,165,116,.12);border-left:4px solid var(--gold);padding:8px 10px;border-radius:4px}
+  .ext{margin-top:10px;font-size:.85rem;color:var(--txt2)}
+  .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border:2px solid var(--mid);border-radius:8px;background:rgba(93,64,55,.35);color:var(--txt);font:inherit;font-size:1.05rem}
+  .opt.ok{border-color:var(--ok)} .opt.no{border-color:var(--no);opacity:.75}
+  .hint{margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(127,176,105,.15);border:1px dashed var(--ok);font-size:.95rem}
+  .btn{display:inline-block;margin-top:12px;padding:10px 26px;background:var(--gold);color:var(--dark);border-radius:8px;font-weight:700}
+  .stars{font-size:1.6rem;color:#f2c14e;letter-spacing:4px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+  td{padding:4px 6px;border-bottom:1px solid rgba(212,165,116,.2)}
+  .note{max-width:1100px;margin:14px auto 0;color:var(--txt2);font-size:.85rem;line-height:1.6}
+  .hide{display:none}
+  @media (max-width:700px){html{font-size:15px}.screen{aspect-ratio:auto;min-height:560px}.card{top:50%;max-height:none;position:relative;transform:none;left:auto;margin:70px auto 20px}}
+</style>
+</head>
+<body>
+<h1>《1896：选择与革命》改版界面示意</h1>
+<p class="lead">静态示意，非可玩版本。按钮切换三个新画面。</p>
+<div class="tabs">
+  <button class="on" data-s="a">① 历史档案（≤120 字）</button>
+  <button data-s="b">② 课文任务（答错给提示）</button>
+  <button data-s="c">③ 结算：星星＋人物结局</button>
+</div>
+
+<div class="screen" id="a">
+  <div class="hud"><span>第 6 / 8 章 · 1897 边那巴多</span><span>⭐ 14</span></div>
+  <div class="card">
+    <h2>📜 历史档案 · 边那巴多和约</h2>
+    <div class="row tb"><b>📘 课文</b><span>新领导人（阿谨纳度）与殖民政府和谈，放下武器；西班牙答应不追究责任，并给予赔偿及政治改革。然而西班牙并没有实现承诺，革命再起。</span></div>
+    <div class="row"><b>🔎 为什么</b><span>革命军陷入困境，想先换取喘息，却没有得到保障。</span></div>
+    <div class="row"><b>❓ 想一想</b><span>只有承诺、没有保障的和约，可靠吗？</span></div>
+    <div class="ext">▸ 延伸阅读（课外，默认收起）　　考纲 2.4.2.2</div>
+    <span class="btn">继续 ▶</span>
+  </div>
+</div>
+
+<div class="screen hide" id="b">
+  <div class="hud"><span>第 4 / 8 章 · 1896 黎萨遇害</span><span>⭐ 9</span></div>
+  <div class="card">
+    <h2>⭐ 课文任务：史实还是误解？</h2>
+    <button class="opt ok">✔︎ 黎萨被指控涉及武装革命事件而遭判死刑 —— 史实</button>
+    <button class="opt no">✘ 黎萨之死引发了 1896 年 8 月的起义 —— 你选了"史实"</button>
+    <button class="opt">黎萨被菲律宾人称为"国父" —— ？</button>
+    <div class="hint">💡 提示：起义是哪一个月爆发的？黎萨又是哪一个月遇害的？再试一次（答对仍可得 ⭐⭐）。</div>
+  </div>
+</div>
+
+<div class="screen hide" id="c" style="background-image:url(../../assets/backgrounds/08_independence_declaration.jpg)">
+  <div class="hud"><span>结局</span><span>⭐ 20 / 24</span></div>
+  <div class="card">
+    <h2>你的结局：B 共和国的军官</h2>
+    <p style="line-height:1.6">你跟随新政府，1898 年见证独立宣言，第二年却要对抗美军。</p>
+    <p class="row"><b>真实历史</b><span>阿谨纳度 1899 年领导美菲战争，1901 年被俘。</span></p>
+    <div class="stars">⭐⭐⭐⭐⭐⭐⭐☆</div>
+    <table>
+      <tr><td>0 统治政策</td><td>⭐⭐⭐</td><td>4 史实／误解</td><td>⭐⭐</td></tr>
+      <tr><td>1 宣传运动</td><td>⭐⭐⭐</td><td>5 内部分裂</td><td>⭐⭐⭐</td></tr>
+      <tr><td>2 时间排序</td><td>⭐⭐</td><td>6 和约内容</td><td>⭐⭐⭐</td></tr>
+      <tr><td>3 主张配对</td><td>⭐⭐⭐</td><td>7 因果链</td><td>⭐</td></tr>
+    </table>
+    <p class="ext">结局只说明人物命运，与星星无关；星星只来自 8 个课文任务。</p>
+  </div>
+</div>
+
+<p class="note">尺寸按 1366×768 投影设计：卡片不超过画面 76% 高，正文约 20px，课文原句用金色边框标出，与解释、提问分开。</p>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.s));
+});
+</script>
+</body>
+</html>
