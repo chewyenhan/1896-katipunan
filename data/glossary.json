@@ -20,7 +20,7 @@ const glossaryData = {
       "id": "rizal",
       "term": "黎萨",
       "termEn": "Jose Rizal",
-      "definition": "菲律宾民族英雄，作家、医生。创作《不许犯我》和《社会肿瘤》，揭露殖民统治的黑暗。虽然不支持武装革命，但他的思想激发了民族主义。1896年被处决。",
+      "definition": "菲律宾民族英雄，作家、医生。创作《不许犯我》（又译《社会毒瘤》）和《起义者》，揭露殖民统治的黑暗。虽然不支持武装革命，但他的思想激发了民族主义。1896年被处决。",
       "examPoints": ["2.4.2.2"],
       "image": ""
     },
@@ -28,7 +28,7 @@ const glossaryData = {
       "id": "bonifacio",
       "term": "波尼法寿",
       "termEn": "Andres Bonifacio",
-      "definition": "卡地普南 创始人，被称为'革命之父'。领导1896年革命爆发。后因与阿谨纳度的权力斗争被处决。",
+      "definition": "卡地普南创始人，被称为'革命之父'。领导1896年革命爆发。后因与阿谨纳度的权力斗争被处决。",
       "examPoints": ["2.4.2.2", "2.4.2.3"],
       "image": ""
     },
@@ -36,21 +36,21 @@ const glossaryData = {
       "id": "aguinaldo",
       "term": "阿谨纳度",
       "termEn": "Emilio Aguinaldo",
-      "definition": "菲律宾革命领袖，第一共和国总统。在 Tejeros Convention 中击败波尼法寿派系。后与美国合作，但菲律宾最终被美国殖民。",
+      "definition": "菲律宾革命领袖，第一共和国总统。在特赫雷斯会议中击败波尼法寿派系。先与美国合作对抗西班牙，后领导美菲战争抵抗美国，1901年被俘。",
       "examPoints": ["2.4.2.3", "2.4.2.4"],
       "image": ""
     },
     {
       "id": "cry_of_pugad_lawin",
-      "term": "Cry of Pugad Lawin",
+      "term": "普加德劳因呐喊",
       "termEn": "Cry of Pugad Lawin",
-      "definition": "1896年8月23日，卡地普南 成员在 Pugad Lawin 撕碎 cedula，标志着菲律宾革命正式爆发。",
+      "definition": "1896年8月23日（另一说为8月26日），卡地普南成员在 Pugad Lawin 撕碎 cedula，标志着菲律宾革命正式爆发。",
       "examPoints": ["2.4.2.2"],
       "image": ""
     },
     {
       "id": "tejeros_convention",
-      "term": "Tejeros Convention",
+      "term": "特赫雷斯会议",
       "termEn": "Tejeros Convention",
       "definition": "1897年3月22日召开的革命派系会议，阿谨纳度当选总统，波尼法寿被边缘化，导致后来的悲剧。",
       "examPoints": ["2.4.2.3"],
@@ -82,9 +82,9 @@ const glossaryData = {
     },
     {
       "id": "magdiwang_magdalos",
-      "term": "Magdiwang 与 Magdalos",
-      "termEn": "Magdiwang and Magdalos",
-      "definition": "卡地普南 内部的两个派系。Magdiwang 支持波尼法寿，Magdalos 支持阿谨纳度。两派的分裂导致了革命力量的削弱。",
+      "term": "Magdiwang 与 Magdalo",
+      "termEn": "Magdiwang and Magdalo",
+      "definition": "卡地普南内部的两个派系。Magdiwang 支持波尼法寿，Magdalo 支持阿谨纳度。两派的分裂导致了革命力量的削弱。",
       "examPoints": ["2.4.2.3"],
       "image": ""
     }

@@ -85,7 +85,7 @@ const storyData = {
         {
           "speaker": "newspaper",
           "name": "报纸",
-          "text": "「黎萨先生因叛国罪被西班牙当局逮捕，将流放到达比丹（Dapitan）……」"
+          "text": "「西班牙总督下令逮捕黎萨先生，说在他的行李中搜出反对教会的传单，要把他流放到达比丹（Dapitan）……」"
         },
         {
           "speaker": "citizen",
@@ -131,18 +131,18 @@ const storyData = {
     {
       "id": "chapter1_02",
       "chapter": 1,
-      "title": "卡地普南 的诞生",
+      "title": "卡地普南的诞生",
       "year": 1892,
-      "location": "巴希云",
+      "location": "马尼拉敦洛区",
       "background": "assets/backgrounds/02_bonifacio_katipunan.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "黎萨被捕后几天，一个名叫波尼法寿的人开始秘密活动。"
+          "text": "黎萨被捕的第二天晚上，一个名叫波尼法寿的人在马尼拉秘密召集同志。"
         },
         {
           "speaker": "narrator",
-          "text": "他是一位印刷工人，身材矮小但目光坚定。他曾说：'我要为我的民族争取自由。'"
+          "text": "他出身贫寒，做过小贩，后来在洋行当职员，靠自学读了许多书，一心想为民族争取自由。"
         },
         {
           "speaker": "bonifacio",
@@ -153,7 +153,7 @@ const storyData = {
         {
           "speaker": "member",
           "name": "成员",
-          "text": "波尼法寿 先生，我们该如何做？"
+          "text": "波尼法寿先生，我们该如何做？"
         },
         {
           "speaker": "bonifacio",
@@ -167,7 +167,7 @@ const storyData = {
       ],
       "choices": [
         {
-          "text": "立刻加入 卡地普南",
+          "text": "立刻加入卡地普南",
           "effects": { "support": 15, "trust": 10, "alert": -5 },
           "score": 90,
           "scores": { "historicalJudgment": 85, "revolutionaryWill": 100, "teamResponsibility": 85 },
@@ -194,13 +194,13 @@ const storyData = {
       ],
       "historyPause": {
         "trigger": true,
-        "event": "卡地普南 成立",
+        "event": "卡地普南成立",
         "historyId": "katipunan_founding",
         "examPoints": ["2.4.2.2 卡地普南武装斗争"],
         "nextScene": "chapter2_01",
         "staticAnalysis": {
           "experience": "你选择「{choice}」。面对波尼法寿的召唤，你的决定折射出你对和平改良与武装斗争道路的取舍——这正是1892年许多菲律宾青年面临的历史抉择。",
-          "history": "1892年7月，黎萨被捕流放达比丹。同年，印刷工人波尼法寿在马尼拉创立秘密革命组织「卡地普南」（Katipunan），以团结、友爱、平等为口号，主张通过武装斗争推翻西班牙殖民统治。卡地普南发展迅速，会员遍布各阶层，逐渐成为民族革命的核心力量。",
+          "history": "1892年7月，黎萨被捕流放达比丹。7月7日晚，出身平民的波尼法寿在马尼拉创立秘密革命组织「卡地普南」（Katipunan），以团结、友爱、平等为口号，主张通过武装斗争推翻西班牙殖民统治。卡地普南发展迅速，会员遍布各阶层，逐渐成为民族革命的核心力量。",
           "analysis": "黎萨的和平改良受挫，证明殖民者不会轻易让步；波尼法寿以平民身份组织武装革命，代表民族运动从「上层改良」转向「底层革命」。卡地普南的兴起，是菲律宾民族觉醒从思想到行动的质变。",
           "question": "为什么黎萨的和平改良失败后，波尼法寿要建立秘密武装组织卡地普南？两条道路有何不同？"
         }
@@ -211,12 +211,12 @@ const storyData = {
       "chapter": 2,
       "title": "秘密被发现",
       "year": 1896,
-      "location": "巴林达安",
+      "location": "普加德劳因",
       "background": "assets/backgrounds/04_cry_pugad_lawin.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "1896年8月，卡地普南 的秘密被一名成员的妻子意外泄露给西班牙人。"
+          "text": "1896年8月19日，一名卡地普南成员把组织的秘密告诉了姐姐，消息很快传到西班牙神父耳中。"
         },
         {
           "speaker": "jacinto",
@@ -231,7 +231,7 @@ const storyData = {
         },
         {
           "speaker": "narrator",
-          "text": "8月23日深夜，卡地普南 成员聚集在 Pugad Lawin 的一户人家。"
+          "text": "8月23日深夜，卡地普南成员聚集在 Pugad Lawin 的一户人家。"
         },
         {
           "speaker": "narrator",
@@ -240,11 +240,11 @@ const storyData = {
         {
           "speaker": "bonifacio",
           "name": "波尼法寿",
-          "text": "这是革命的信号！撕裂你们的 cedula，喊出你们的口号——'Live Long the Philippines!' 菲律宾万岁！"
+          "text": "这是革命的信号！撕裂你们的 cedula，喊出你们的口号——'Mabuhay ang Pilipinas!' 菲律宾万岁！"
         },
         {
           "speaker": "narrator",
-          "text": "人群中爆发出震天的呐喊声。这就是著名的「Cry of Pugad Lawin」——巴林达安之 Cry。"
+          "text": "人群中爆发出震天的呐喊声。这就是著名的「普加德劳因呐喊」（Cry of Pugad Lawin）。"
         }
       ],
       "choices": [
@@ -275,14 +275,14 @@ const storyData = {
       ],
       "historyPause": {
         "trigger": true,
-        "event": "Cry of Pugad Lawin",
+        "event": "普加德劳因呐喊",
         "historyId": "cry_event",
         "examPoints": ["2.4.2.2 卡地普南武装斗争爆发"],
         "nextScene": "chapter3_01",
         "staticAnalysis": {
           "experience": "你选择「{choice}」。当税证被撕裂的那一刻，革命的钟声已为你而鸣——你的选择，决定了你以何种姿态投身这场民族战争。",
-          "history": "1896年8月，卡地普南的秘密被泄露，殖民当局开始搜捕会员。8月23日，波尼法寿在巴林达安（Pugad Lawin）召集会员，撕碎税证（cedula），高呼「菲律宾万岁」，宣告武装起义爆发，史称「巴林达安之 Cry」。各地随即响应，菲律宾革命全面展开。",
-          "analysis": "撕裂税证象征与西班牙殖民统治的彻底决裂——税证是殖民地身份与受压迫的凭证。革命从地下走向公开，正是「秘密组织→武装起义」路径的必然结果，也是黎萨之死所激化的民族矛盾的集中爆发。",
+          "history": "1896年8月，卡地普南的秘密被泄露，殖民当局开始搜捕会员。8月23日（另一说为8月26日），波尼法寿在马尼拉北郊的普加德劳因（Pugad Lawin）召集会员，撕碎税证（cedula），高呼「菲律宾万岁」，宣告武装起义爆发，史称「普加德劳因呐喊」。各地随即响应，菲律宾革命全面展开。",
+          "analysis": "撕裂税证象征与西班牙殖民统治的彻底决裂——税证是殖民地身份与受压迫的凭证。革命从地下走向公开，正是「秘密组织→武装起义」路径的必然结果。它的远因是1892年黎萨被捕流放：和平改良的路被堵死，波尼法寿等人才转向秘密结社与武装斗争。起义爆发时黎萨仍在世，他本人并不赞成仓促起义。",
           "question": "为什么撕碎税证成为革命的标志性动作？它象征着什么？"
         }
       }
@@ -305,11 +305,11 @@ const storyData = {
         },
         {
           "speaker": "narrator",
-          "text": "1896年12月30日，更沉重的消息传来——西班牙政府指控黎萨涉及武装革命事件，判处他死刑。"
+          "text": "1896年12月26日，更沉重的消息传来——西班牙军事法庭指控黎萨涉及武装革命事件，判处他死刑，尽管他本人并不赞成这场起义。"
         },
         {
           "speaker": "narrator",
-          "text": "在马尼拉的巴贡巴扬刑场，黎萨面朝大海，慷慨就义。他的死，让无数菲律宾人彻底告别了和平改良的幻想。"
+          "text": "12月30日清晨，在马尼拉的巴贡巴扬刑场，黎萨面朝大海，慷慨就义。他的死激起了更强烈的反抗，也使他成为菲律宾民族运动的象征。"
         }
       ],
       "choices": [
@@ -334,26 +334,26 @@ const storyData = {
     {
       "id": "chapter4_01",
       "chapter": 4,
-      "title": "Tejeros Convention",
+      "title": "特赫雷斯会议",
       "year": 1897,
       "location": "特赫雷斯",
       "background": "assets/backgrounds/06_tejeros_convention.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "1897年3月，卡地普南 内部出现分裂。Magdiwang 和 Magdalos 两个派系产生了分歧。"
+          "text": "1897年3月，卡地普南内部出现分裂。支持波尼法寿的 Magdiwang 派与支持阿谨纳度的 Magdalo 派产生了分歧。"
         }
       ],
       "choices": [],
       "historyPause": {
         "trigger": true,
-        "event": "Tejeros Convention",
+        "event": "特赫雷斯会议",
         "historyId": "tejeros_event",
         "examPoints": ["2.4.2.3 菲律宾独立经过"],
         "nextScene": "chapter5_01",
         "staticAnalysis": {
           "experience": "革命进入1897年，你在军营中听到卡地普南分裂的消息。内部权力的争夺，比西班牙人的子弹更让革命者心痛。",
-          "history": "1897年3月22日，卡地普南在甲米地特赫雷斯召开大会，讨论成立革命政府。大会选举产生了以阿谨纳度为首的政府，但波尼法寿一派质疑选举公正性，认为其席位被剥夺，拒绝承认。革命领导层出现严重分裂。",
+          "history": "1897年3月22日，卡地普南在甲米地特赫雷斯召开大会，讨论成立革命政府。大会选举产生了以阿谨纳度为首的政府，波尼法寿当选内政部长，却被人当众质疑资格，他愤而宣布大会结果无效。革命领导层出现严重分裂。",
           "analysis": "革命的胜利曙光下，地区派系与权力之争撕裂了卡地普南。阿谨纳度代表的甲米地集团与波尼法寿代表的平民阶层分歧公开化——这场内部分裂，为日后波尼法寿被处决埋下伏笔，也大大削弱了革命力量。",
           "question": "特赫雷斯会议上革命阵营的分裂，对菲律宾革命造成了什么后果？"
         }
@@ -362,9 +362,9 @@ const storyData = {
     {
       "id": "chapter5_01",
       "chapter": 5,
-      "title": "波尼法寿 的审判",
+      "title": "波尼法寿的审判",
       "year": 1897,
-      "location": "纳卡西格",
+      "location": "甲米地马拉贡顿",
       "background": "assets/backgrounds/07_bonifacio_trial.jpg",
       "dialogues": [
         {
@@ -375,7 +375,7 @@ const storyData = {
       "choices": [],
       "historyPause": {
         "trigger": true,
-        "event": "波尼法寿 审判",
+        "event": "波尼法寿审判",
         "examPoints": ["2.4.2.3 菲律宾独立经过"],
         "nextScene": "chapter5_02",
         "staticAnalysis": {
@@ -391,7 +391,7 @@ const storyData = {
       "chapter": 5,
       "title": "和谈与决裂",
       "year": 1897,
-      "location": "布拉干·边那巴多",
+      "location": "布拉干省边那巴多",
       "background": "assets/backgrounds/08_independence_declaration.jpg",
       "dialogues": [
         {
@@ -475,7 +475,7 @@ const storyData = {
         },
         {
           "speaker": "narrator",
-          "text": "愤怒的菲律宾人再次拿起武器，革命再起！阿谨纳度也从海外归来，重新领导革命。"
+          "text": "愤怒的菲律宾人再次拿起武器，革命再起！1898年4月，美国与西班牙因古巴问题开战；5月，美国舰队在马尼拉湾击败西班牙舰队，阿谨纳度随即从香港回国，重新领导革命。"
         },
         {
           "speaker": "narrator",
@@ -506,7 +506,7 @@ const storyData = {
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "1898年，远方的加勒比海传来炮声——美国与西班牙因古巴问题爆发了美西战争。"
+          "text": "美西战争还在继续。这场因古巴问题而起的战争，战火一路烧到了菲律宾。"
         },
         {
           "speaker": "narrator",
@@ -514,7 +514,7 @@ const storyData = {
         },
         {
           "speaker": "narrator",
-          "text": "马尼拉湾海战中，美国舰队一举击败西班牙舰队；陆地上，卡地普南的军队也向西班牙殖民军发起总攻。"
+          "text": "美国陆军陆续抵达，与菲律宾革命军一起包围马尼拉。1898年8月，西班牙守军向美军投降，美军却不让菲律宾军队进城。"
         },
         {
           "speaker": "narrator",

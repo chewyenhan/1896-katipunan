@@ -58,12 +58,12 @@ class Game {
         <h1>1896: Revolution of Choice</h1>
         <h2>选择与革命</h2>
         <div class="intro-text">
-          <p>1892年，菲律宾在马尼拉的殖民统治下挣扎求生。</p>
+          <p>1892年，菲律宾仍在西班牙殖民统治之下。首府马尼拉表面繁华，人民却饱受压迫。</p>
           <p>西班牙的压迫、社会的不公、人民的苦难……</p>
           <p>你将扮演一名普通的菲律宾青年，见证并参与这场改变历史的革命。</p>
-          <p><strong>你的每一个选择，都将影响这段历史的走向。</strong></p>
+          <p><strong>你的选择会决定你在这段历史中的经历与结局；真实的历史不会因此改变，每一章结束时，游戏会告诉你当年真正发生了什么。</strong></p>
         </div>
-        <input type="text" id="player-name-input" placeholder="请输入你的名字..." maxlength="20">
+        <input type="text" id="player-name-input" placeholder="请输入昵称（不要用真实姓名）" maxlength="20">
         <button id="btn-start-game">开始革命</button>
       </div>
     `;
