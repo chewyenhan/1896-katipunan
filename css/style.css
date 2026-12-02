@@ -127,11 +127,19 @@ body {
   overflow: hidden;
 }
 
+:root {
+  --dlg-h: clamp(130px, 21vh, 175px);
+}
+
+/* 背景只铺到字幕框上缘（留 24px 渐变重叠），人物不再被字幕框挡住 */
 #background-layer {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--dlg-h) - 24px);
   background-size: cover;
-  background-position: center;
+  background-position: center 62%;
   transition: opacity 0.5s;
 }
 
@@ -139,11 +147,12 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 62%;
 }
 
 #character-layer {
   position: absolute;
-  bottom: 240px;
+  bottom: calc(var(--dlg-h) + 10px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
@@ -155,10 +164,11 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 250px;
-  background: linear-gradient(to top, rgba(44, 24, 16, 0.98), rgba(44, 24, 16, 0.85));
+  height: var(--dlg-h);
+  overflow-y: auto;
+  background: linear-gradient(to top, rgba(44, 24, 16, 0.98), rgba(44, 24, 16, 0.88));
   border-top: 2px solid var(--gold);
-  padding: 20px 30px;
+  padding: 14px 32px;
   z-index: 50;
   cursor: pointer;
   transition: all 0.3s;
@@ -171,30 +181,30 @@ body {
 #speaker-info {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 10px;
+  gap: 12px;
+  margin-bottom: 6px;
 }
 
 #speaker-portrait {
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   border: 2px solid var(--gold);
   object-fit: cover;
 }
 
 #speaker-name {
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   color: var(--gold);
   font-weight: 700;
 }
 
 #dialogue-text {
-  font-size: 1.7rem;
+  font-size: 1.3rem;
   font-weight: 600;
   line-height: 1.6;
   color: var(--text-primary);
-  min-height: 80px;
+  max-width: 1100px;
 }
 
 #continue-hint {
@@ -215,7 +225,7 @@ body {
 /* ===== 选择按钮 ===== */
 #choices-container {
   position: absolute;
-  bottom: 270px;
+  bottom: calc(var(--dlg-h) + 20px);
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -787,13 +797,16 @@ body {
     justify-content: center;
   }
 
+  :root {
+    --dlg-h: clamp(150px, 24vh, 190px);
+  }
+
   #dialogue-box {
-    height: 200px;
-    padding: 15px 20px;
+    padding: 12px 18px;
   }
 
   #choices-container {
-    bottom: 220px;
+    bottom: calc(var(--dlg-h) + 12px);
     min-width: auto;
     width: 92%;
   }
