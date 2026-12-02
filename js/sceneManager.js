@@ -29,47 +29,74 @@ class SceneManager {
     });
   }
 
-  // 加载场景
+  // 加载场景（v2 固定节奏：剧情 → 个人选择 → 后果 → 课文任务 → 历史档案 → 下一幕）
   async loadScene(sceneId) {
     const scene = storyData.scenes.find(s => s.id === sceneId);
     if (!scene) {
       console.error('场景不存在:', sceneId);
       return;
     }
+    const run = this.runId = (this.runId || 0) + 1;
+    const alive = () => run === this.runId;
 
     this.currentScene = scene;
     game.state.currentScene = sceneId;
-
-    // 更新 HUD
+    game.state.currentChapter = scene.chapter;
+    cards.close();
+    choices.hideChoices();
     this.updateHUD(scene);
 
-    // 加载背景
-    if (scene.background) {
-      await this.loadBackground(scene.background);
-    }
-
-    // 显示对话框
-    dialogue.showDialogueBox();
-
-    // 开始对话（逐句播放，全部播完返回）
-    if (scene.dialogues) {
-      await dialogue.startDialogue(scene.dialogues, scene.id);
-    }
-
-    // 显示选择
-    if (scene.choices && scene.choices.length > 0) {
-      await choices.showChoices(scene.choices);
-    } else if (scene.historyPause && scene.historyPause.trigger) {
-      // 无选择但有历史暂停（如第 4-7 章剧情推进）
-      await choices.triggerHistoryPause(scene.historyPause);
-    } else if (scene.isEnding) {
-      // 结局动画（按人格播放专属片尾，可跳过，失败回退静帧）→ 革命报告
-      await ui.playEndingVideo();
-      gameInstance.end();
-    }
-
-    // 自动保存
+    if (scene.background) await this.loadBackground(scene.background);
+    if (!alive()) return;
     game.saveState();
+
+    // 延伸幕：可跳过、不计分
+    if (scene.skipPrompt) {
+      const enter = await cards.ask(scene.skipPrompt);
+      if (!alive()) return;
+      if (!enter) { this.goToScene(scene.skipPrompt.skipTo); return; }
+    }
+
+    if (scene.dialogues && scene.dialogues.length) {
+      await dialogue.startDialogue(scene.dialogues, scene.id);
+      if (!alive()) return;
+    }
+
+    if (scene.choices && scene.choices.length) {
+      const index = await choices.showChoices(scene.choices);
+      if (!alive()) return;
+      const choice = scene.choices[index];
+      game.recordChoice(scene.id, index, choice.text, choice.path);
+      game.saveState();
+      if (choice.aftermath && choice.aftermath.length) {
+        await dialogue.startDialogue(choice.aftermath, `${scene.id}_c${index}`);
+        if (!alive()) return;
+      }
+    }
+
+    // 已作答的任务（读档重玩）不再重答，保留第一次的星星
+    if (scene.task && !game.state.tasks[scene.task.id]) {
+      const result = await cards.runTask(scene.task);
+      if (!alive()) return;
+      game.state.tasks[scene.task.id] = result;
+      this.updateStars();
+      game.saveState();
+    }
+
+    if (scene.archive) {
+      await cards.showArchive(scene.archive, scene.task);
+      if (!alive()) return;
+      game.unlockHistory(scene.id);
+    }
+
+    if (scene.isEnding) {
+      await ui.playEndingVideo();
+      if (!alive()) return;
+      gameInstance.end();
+      return;
+    }
+
+    if (scene.next) this.goToScene(scene.next);
   }
 
   // 加载背景
@@ -93,7 +120,10 @@ class SceneManager {
 
   // 更新 HUD
   updateHUD(scene) {
-    document.getElementById('year-display').textContent = scene.year || '1892';
+    const total = storyData.totalChapters || 8;
+    document.getElementById('chapter-display').textContent =
+      scene.chapter === 0 ? '开场' : scene.chapter >= total ? '结局' : `第 ${scene.chapter} / ${total} 章`;
+    document.getElementById('year-display').textContent = scene.year || '';
     document.getElementById('location-display').textContent = scene.location || '马尼拉';
 
     // 播放对应 BGM（键 = scene.chapter，值 = audio.js 的 track 名）
@@ -102,18 +132,13 @@ class SceneManager {
       audio.switchBGM(bgmTrack);
     }
 
-    // 更新 stats
-    this.updateStats();
+    this.updateStars();
   }
 
-  // 更新状态显示
-  updateStats() {
-    const vars = game.state.variables;
-    document.getElementById('hope-val').textContent = vars.hope;
-    document.getElementById('fear-val').textContent = vars.fear;
-    document.getElementById('trust-val').textContent = vars.trust;
-    document.getElementById('support-val').textContent = vars.support;
-    document.getElementById('alert-val').textContent = vars.alert;
+  // HUD：章节进度 + 星星
+  updateStars() {
+    const r = ScoringSystem.computeReport(game.state, storyData);
+    document.getElementById('star-display').textContent = `⭐ ${r.stars} / ${r.maxStars}`;
   }
 
   // 跳转场景
@@ -135,7 +160,7 @@ const sceneManager = new SceneManager();
 
 // BGM 映射（值必须是 audio.js bgmTracks 的 track 名）
 sceneManager.bgmTracks = {
-  prologue: 'colonial_atmosphere',
+  0: 'colonial_atmosphere',
   1: 'colonial_atmosphere',
   2: 'revolutionary_march',
   3: 'revolutionary_march',
@@ -143,5 +168,5 @@ sceneManager.bgmTracks = {
   5: 'sad_tragedy',
   6: 'revolutionary_march',
   7: 'sad_tragedy',
-  ending: 'colonial_atmosphere'
+  8: 'colonial_atmosphere'
 };

@@ -38,7 +38,7 @@ class UISystem {
       if (confirm('确定要重新开始吗？进度将丢失。')) {
         game.resetState();
         this.closeMenu();
-        sceneManager.loadScene('prologue_01');
+        sceneManager.loadScene('intro_01');
       }
     });
 
@@ -60,6 +60,15 @@ class UISystem {
     document.getElementById('tts-toggle').addEventListener('change', (e) => {
       game.state.settings.ttsEnabled = e.target.checked;
     });
+
+    const lbToggle = document.getElementById('leaderboard-toggle');
+    if (lbToggle) {
+      lbToggle.checked = this.leaderboardEnabled();
+      lbToggle.disabled = this.leaderboardForcedOff();
+      lbToggle.addEventListener('change', (e) => {
+        try { localStorage.setItem('1896_show_leaderboard', e.target.checked ? '1' : '0'); } catch (err) {}
+      });
+    }
 
     document.getElementById('music-toggle').addEventListener('change', (e) => {
       audio.toggleMusic();
@@ -111,7 +120,7 @@ class UISystem {
     document.getElementById('btn-restart-report').addEventListener('click', () => {
       this.revolutionReport.classList.add('hidden');
       game.resetState();
-      sceneManager.loadScene('prologue_01');
+      sceneManager.loadScene('intro_01');
     });
 
     // ESC 键
@@ -194,7 +203,7 @@ class UISystem {
         <div class="save-row ${isCurrent ? 'save-current' : ''}">
           <div class="save-info">
             <div class="save-name">${this.escapeHtml(rec.playerName)}<span class="save-chapter">${title}</span></div>
-            <div class="save-meta">❤ 希望 ${rec.hope} · ${this.formatDate(rec.updatedAt)}${isCurrent ? ' · 当前' : ''}</div>
+            <div class="save-meta">${rec.version === 2 ? `⭐ ${rec.stars || 0}` : '旧版进度'} · ${this.formatDate(rec.updatedAt)}${isCurrent ? ' · 当前' : ''}</div>
           </div>
           <div class="save-actions">
             <button class="save-enter" data-save-id="${rec.saveId}">进入</button>
@@ -228,8 +237,8 @@ class UISystem {
   }
 
   chapterLabel(ch) {
-    if (ch === 'prologue') return '序章';
-    if (ch === 'ending') return '终章';
+    if (ch === 0 || ch === 'prologue') return '开场';
+    if (ch === 8 || ch === 'ending') return '结局';
     return `第${ch}章`;
   }
 
@@ -249,20 +258,11 @@ class UISystem {
     const subEl = document.getElementById('ending-video-subtitle');
     const skipBtn = document.getElementById('btn-skip-ending');
 
-    const META = {
-      courage:         { mp4: 'ending_courage.mp4',    frame: 'frame_courage.jpg',    title: '勇敢的战士',         sub: '以火为旗，以身为盾。' },
-      loyalty:         { mp4: 'ending_loyalty.mp4',    frame: 'frame_loyalty.jpg',    title: '忠诚的同志',         sub: '歃血为盟，至死不渝。' },
-      politicalSense:  { mp4: 'ending_political.mp4',  frame: 'frame_political.jpg',  title: '精明的政治家',       sub: '博弈之间，家国为先。' },
-      riskTaking:      { mp4: 'ending_risk.mp4',       frame: 'frame_risk.jpg',       title: '冒险的革命者',       sub: '明知山有虎，偏向虎山行。' },
-      compassion:      { mp4: 'ending_compassion.mp4', frame: 'frame_compassion.jpg', title: '仁慈的理想主义者',   sub: '为苍生请命，以纸笔为剑。' },
-      leadership:      { mp4: 'ending_leadership.mp4', frame: 'frame_leadership.jpg', title: '天生的领袖',         sub: '振臂一呼，应者云集。' },
-    };
-
-    // 人格倾向与综合成绩分开计算；动画由选择累积的人格点决定
+    // v2：四种人物结局（由个人选择累积决定，与星星无关）
     const report = this.getScoringReport();
-    const meta = META[report.personalityKey] || META.courage;
-    const vidUrl = `assets/endings/${meta.mp4}`;
-    const frameUrl = `assets/endings/${meta.frame}`;
+    const meta = report.ending || { title: '', sub: '', video: '', frame: '' };
+    const vidUrl = meta.video;
+    const frameUrl = meta.frame;
 
     return new Promise((resolve) => {
       let done = false;
@@ -325,72 +325,59 @@ class UISystem {
     }, 60);
   }
 
-  // 显示革命报告
+  // 结算画面：星星 + 8 题一览 + 人物结局 + 课堂复盘
   showRevolutionReport() {
-    const report = this.getScoringReport();
-    if (!report.complete) {
-      document.getElementById('report-score').innerHTML =
-        '<div class="score-panel grade-d">成绩资料不完整，无法计算。</div>';
-      document.getElementById('report-stats').innerHTML = '';
-      document.getElementById('report-personality').innerHTML = '';
-      document.getElementById('report-leaderboard').innerHTML = '';
-      this.revolutionReport.classList.remove('hidden');
-      return;
-    }
-    const totalScore = report.totalScore;
-    const grade = report.grade;
+    const r = this.getScoringReport();
+    const esc = t => this.escapeHtml(t);
+    const starStr = n => n > 0 ? '⭐'.repeat(n) : '—';
 
-    // 综合表现打分
     document.getElementById('report-score').innerHTML = `
-      <div class="score-panel ${grade.cls}">
-        <div class="score-number">${totalScore}<span class="score-max"> / 100</span></div>
-        <div class="score-grade">${grade.grade} 级 · ${grade.prefix}${report.personalityLabel}</div>
-        <div class="score-note">历史判断 40% · 革命意志 35% · 团队责任 25%</div>
-      </div>
-    `;
+      <div class="v2-score">⭐ ${r.stars} <span>/ ${r.maxStars}</span></div>
+      <p class="v2-note">星星只来自 8 个课文任务；结局只说明人物命运，与星星无关。</p>`;
 
-    const dimensionNames = {
-      historicalJudgment: '历史判断',
-      revolutionaryWill: '革命意志',
-      teamResponsibility: '团队责任'
-    };
-    const statsHTML = Object.entries(report.dimensions).map(([key, value]) => `
-      <div class="stat-bar">
-        <span class="label">${dimensionNames[key]}</span>
-        <div class="bar"><div class="fill" style="width: ${value}%"></div></div>
-        <span class="value">${value}</span>
-      </div>
-    `).join('');
+    document.getElementById('report-stats').innerHTML = `
+      <table class="v2-table">${r.rows.map((row, i) => `
+        <tr><td>${i}. ${esc(row.label)}</td><td>${starStr(row.stars)}</td></tr>`).join('')}
+      </table>`;
 
-    document.getElementById('report-stats').innerHTML = statsHTML;
+    const e = r.ending || {};
     document.getElementById('report-personality').innerHTML = `
-      <p><strong>革命人格：</strong>${report.personalityLabel}</p>
-      <p>${grade.grade === 'D'
-        ? '你的行动风格已经形成，但还需要更主动地理解局势并承担集体责任。'
-        : '你的选择体现了独特的革命道路；人格类型不代表高低，总分反映综合判断。'}</p>
-    `;
+      <h3>你的结局：${esc(r.endingKey)} ${esc(e.title || '')}</h3>
+      <p>${esc(e.fate || '')}</p>
+      <div class="v2-row tb"><b>真实历史</b><span>${esc(e.real || '')}</span></div>`;
 
     document.getElementById('report-exam-mapping').innerHTML = `
-      <h3>考纲对应知识点</h3>
-      <ul>
-        <li>2.4.2.2 菲律宾宣传运动与卡地普南武装斗争</li>
-        <li>2.4.2.3 印、菲、缅的独立经过</li>
-        <li>2.4.2.4 军人独裁的东南亚国家——菲律宾</li>
-      </ul>
-    `;
+      <h3>课堂复盘（不计分）</h3>
+      <ol>${(storyData.review || []).map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+      <p class="v2-exam">考纲 2.4.2.2 菲律宾宣传运动和卡地普南武装斗争 ｜ 初二笔记 2.2.2 西班牙殖民统治下的菲律宾</p>`;
 
     this.revolutionReport.classList.remove('hidden');
+    this.revolutionReport.querySelector('.report-content').scrollTop = 0;
 
-    // 云端排行榜（提交成绩 + 拉取榜单）
-    this.submitAndLoadLeaderboard(totalScore, `${grade.prefix}${report.personalityLabel}`);
+    const box = document.getElementById('report-leaderboard');
+    if (!this.leaderboardEnabled()) {
+      box.innerHTML = '';
+      return;
+    }
+    this.submitAndLoadLeaderboard(r);
   }
 
   getScoringReport() {
-    return ScoringSystem.computeReport(game.state.choices, storyData);
+    return ScoringSystem.computeReport(game.state, storyData);
+  }
+
+  // 课堂模式：网址加 ?leaderboard=off 或在设置里关闭，即整个隐藏排行榜（也不上传）
+  leaderboardForcedOff() {
+    try { return new URLSearchParams(location.search).get('leaderboard') === 'off'; } catch (e) { return false; }
+  }
+
+  leaderboardEnabled() {
+    if (this.leaderboardForcedOff()) return false;
+    try { return localStorage.getItem('1896_show_leaderboard') !== '0'; } catch (e) { return true; }
   }
 
   // 提交成绩 + 拉取排行榜（Cloudflare KV）
-  async submitAndLoadLeaderboard(totalScore, gradeLabel) {
+  async submitAndLoadLeaderboard(report) {
     const base = (settingsData && settingsData.cloud && settingsData.cloud.baseUrl) || '';
     const box = document.getElementById('report-leaderboard');
     if (!base) {
@@ -406,8 +393,9 @@ class UISystem {
         body: JSON.stringify({
           playerId: saver.getPlayerId(),
           name: game.state.playerName || '革命者',
-          score: totalScore,
-          personality: gradeLabel,
+          // 现有 Worker 只收 0–100 分：星星按比例换算；v2 标记用于和旧版成绩分开
+          score: ScoringSystem.leaderboardScore(report.stars, report.maxStars),
+          personality: `v2|${report.stars}|${report.ending ? report.ending.title : ''}`,
           totalPlayTime: game.state.totalPlayTime || 0,
         }),
       });
@@ -428,7 +416,8 @@ class UISystem {
     }
     const lbRes = await fetch(`${base}/leaderboard`);
     const lb = await lbRes.json();
-    const rows = (lb && lb.leaderboard) || [];
+    // 只显示改版后（v2）的成绩；只显示昵称和星星
+    const rows = ((lb && lb.leaderboard) || []).filter(e => String(e.personality || '').startsWith('v2|'));
     const medal = ['🥇', '🥈', '🥉'];
     const me = saver.getPlayerId();
 
@@ -436,8 +425,7 @@ class UISystem {
       <div class="lb-row ${e.id === me ? 'lb-me' : ''}">
         <span class="lb-rank">${medal[i] || (i + 1)}</span>
         <span class="lb-name">${this.escapeHtml(e.name)}</span>
-        <span class="lb-personality">${this.escapeHtml(e.personality || '')}</span>
-        <span class="lb-score">${e.score}</span>
+        <span class="lb-score">⭐ ${Number(String(e.personality).split('|')[1]) || 0}</span>
         <button class="lb-del" data-id="${this.escapeHtml(e.id)}" data-name="${this.escapeHtml(e.name)}" title="删除记录">×</button>
       </div>
     `).join('');
@@ -446,7 +434,7 @@ class UISystem {
     const myRank = myIndex >= 0 ? myIndex + 1 : '-';
 
     box.innerHTML = `
-      <h3>🏆 革命排行榜（前 10）</h3>
+      <h3>🏆 星星排行榜（前 10）</h3>
       <div class="lb-list">${rowsHTML || '<p class="lb-empty">还没有人上榜，快来争第一！</p>'}</div>
       <p class="lb-mine">${myRank === '-' ? '我的成绩已保存到云端' : `我的排名：#${myRank}`}</p>
     `;

@@ -26,6 +26,9 @@ class DialogueSystem {
     // 键盘控制
     document.addEventListener('keydown', (e) => {
       if (e.code === 'Space' || e.code === 'Enter') {
+        // 任务卡、按钮、输入框获得焦点时，让按键作用在它们身上
+        if (e.target && e.target.closest && e.target.closest('button, input, textarea, select, summary')) return;
+        if (!document.getElementById('v2-overlay').classList.contains('hidden')) return;
         e.preventDefault();
         this.advance();
       }

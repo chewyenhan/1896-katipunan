@@ -7,22 +7,18 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/ui.css">
   <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
   <div id="game-container">
     <!-- HUD -->
     <div id="hud">
       <div id="year-location">
-        <span id="year-display">1892</span>
-        <span id="location-display">马尼拉</span>
+        <span id="chapter-display">开场</span>
+        <span id="year-display"></span>
+        <span id="location-display"></span>
       </div>
-      <div id="stats-bar">
-        <span class="stat" title="希望"><i class="icon">❤</i><span id="hope-val">50</span></span>
-        <span class="stat" title="恐惧"><i class="icon">🌙</i><span id="fear-val">30</span></span>
-        <span class="stat" title="信任"><i class="icon">🤝</i><span id="trust-val">40</span></span>
-        <span class="stat" title="支持度"><i class="icon">★</i><span id="support-val">50</span></span>
-        <span class="stat" title="警戒"><i class="icon">⚠</i><span id="alert-val">20</span></span>
-      </div>
+      <div id="star-display" title="星星只来自课文任务">⭐ 0 / 24</div>
       <div id="hud-volume">
         <button id="hud-volume-btn" class="vol-btn" title="静音/取消静音">🔊</button>
         <input type="range" id="hud-volume-slider" min="0" max="100" value="50" title="音量">
@@ -67,6 +63,11 @@
       </div>
     </div>
 
+    <!-- v2 卡片：课文任务 / 历史档案 / 延伸幕 -->
+    <div id="v2-overlay" class="overlay hidden">
+      <div id="v2-card" class="v2-card"></div>
+    </div>
+
     <!-- Menu -->
     <div id="menu-overlay" class="overlay hidden">
       <div class="menu-content">
@@ -91,6 +92,10 @@
         <label>
           <input type="checkbox" id="music-toggle" checked>
           背景音乐
+        </label>
+        <label>
+          <input type="checkbox" id="leaderboard-toggle" checked>
+          显示排行榜（上课时可关闭）
         </label>
         <label>
           <input type="range" id="volume-slider" min="0" max="100" value="50">
@@ -123,7 +128,7 @@
     <!-- Revolution Report -->
     <div id="revolution-report" class="overlay hidden">
       <div class="report-content">
-        <h2>🇵🇭 革命报告</h2>
+        <h2>🇵🇭 你的革命之路</h2>
         <div id="report-score"></div>
         <div id="report-stats"></div>
         <div id="report-personality"></div>
@@ -148,7 +153,6 @@
   <script src="data/characters.json"></script>
   <script src="data/timeline.json"></script>
   <script src="data/glossary.json"></script>
-  <script src="data/variables.json"></script>
   <script src="data/settings.json"></script>
   <script src="js/utils.js"></script>
   <script src="js/state.js"></script>
@@ -156,6 +160,7 @@
   <script src="js/tts.js"></script>
   <script src="js/dialogue.js"></script>
   <script src="js/choice.js"></script>
+  <script src="js/task.js"></script>
   <script src="js/sceneManager.js"></script>
   <script src="js/save.js"></script>
   <script src="js/ui.js"></script>

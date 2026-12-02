@@ -1,136 +1,177 @@
 const storyData = {
+  "version": 2,
+  "totalChapters": 8,
   "scenes": [
     {
+      "id": "intro_01",
+      "chapter": 0,
+      "title": "开场：三百年的殖民统治",
+      "year": "背景",
+      "location": "菲律宾",
+      "background": "assets/backgrounds/01_prologue_manila.jpg",
+      "dialogues": [
+        {
+          "speaker": "narrator",
+          "text": "开始之前，先认识这段历史的舞台：东南亚的菲律宾群岛。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "1571年，西班牙开辟马尼拉为殖民地首府，统治菲律宾三百多年。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "西班牙大肆传播天主教，还委任传教士当政府官员，协助统治。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "它最大的目的是搜刮财富：沉重的赋税和劳役，压在菲律宾人身上。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "它还全面垄断对外贸易，不让别国进入，菲律宾的经济因此无法开发。"
+        }
+      ],
+      "task": {
+        "id": "T0",
+        "type": "multi",
+        "exam": "2.2.2.1",
+        "label": "统治政策",
+        "prompt": "哪些是西班牙在菲律宾的统治政策？（可多选）",
+        "options": [
+          "传播天主教，委任传教士为政府官员",
+          "加重赋税和劳役",
+          "全面垄断对外贸易",
+          "开放菲律宾人自由对外通商"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "hint": "想一想：西班牙统治菲律宾「最大的目的」是什么？四项中只有一项不是。",
+        "explain": "西班牙的统治政策是传播天主教，以及掠夺和独占：加重赋税劳役、垄断对外贸易，造成当地经济无法开发。"
+      },
+      "next": "prologue_01"
+    },
+    {
       "id": "prologue_01",
-      "chapter": "prologue",
-      "title": "马尼拉的清晨",
+      "chapter": 1,
+      "title": "马尼拉：宣传运动",
       "year": 1892,
       "location": "马尼拉",
       "background": "assets/backgrounds/01_prologue_manila.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "1892年的马尼拉，清晨的阳光穿透薄雾，照在西班牙殖民者的白色建筑上。"
+          "text": "1892年的马尼拉。西班牙撤销贸易封锁后，城里出现了一批中产阶级。"
         },
         {
           "speaker": "narrator",
-          "text": "街道两旁，菲律宾平民匆匆走过，低垂着头，不敢与殖民者对视。"
+          "text": "他们接受西方教育，懂得自由民主的思想，要求殖民政府给菲律宾人更多权利。"
         },
         {
           "speaker": "student",
           "name": "你",
-          "text": "今天老师又讲到了黎萨先生——他刚从欧洲回国，组织了一个叫「菲律宾同盟」的组织，主张与西班牙殖民政府合作，争取民族权利。他是第一个为我们民族发声的人，大家都称他为「国父」！"
+          "text": "老师说，黎萨先生在西班牙办报写文章，揭露殖民者的真面目。"
         },
         {
           "speaker": "friend",
           "name": "你的朋友",
-          "text": "黎萨先生说得对，他主张用和平的方式争取权利。但我们能做什么呢？西班牙人的军队无处不在。"
+          "text": "听说他刚回国，成立了「菲律宾同盟」，主张和殖民政府合作，争取权利。"
         },
         {
           "speaker": "narrator",
-          "text": "你看着街头巡逻的西班牙士兵，心中涌起一股复杂的情绪。"
+          "text": "街上，西班牙宪兵正在巡逻。你心里有些激动，也有些害怕。"
         }
       ],
       "choices": [
         {
-          "text": "继续研究民族主义思想",
-          "effects": { "hope": 5, "support": 5 },
-          "score": 60,
-          "scores": { "historicalJudgment": 95, "revolutionaryWill": 75, "teamResponsibility": 70 },
-          "endingTraits": { "politicalSense": 2, "compassion": 1 },
-          "next": "chapter1_01"
+          "text": "偷偷传阅黎萨的文章",
+          "path": "A",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你把文章抄了几份，悄悄塞给邻居。原来，有那么多人和你想的一样。"
+            }
+          ]
         },
         {
-          "text": "回到家中帮助父亲",
-          "effects": { "hope": 0, "support": 0 },
-          "score": 30,
-          "scores": { "historicalJudgment": 55, "revolutionaryWill": 35, "teamResponsibility": 90 },
-          "endingTraits": { "compassion": 3, "loyalty": 1 },
-          "next": "chapter1_01"
+          "text": "去听菲律宾同盟的聚会",
+          "path": "B",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "聚会上，大家讨论怎样向殖民政府争取权利。你第一次觉得，菲律宾人也能组织起来。"
+            }
+          ]
         },
         {
-          "text": "去市场打听消息",
-          "effects": { "fear": 3, "reputation": 2 },
-          "score": 50,
-          "scores": { "historicalJudgment": 80, "revolutionaryWill": 60, "teamResponsibility": 75 },
-          "endingTraits": { "politicalSense": 2, "riskTaking": 1 },
-          "next": "chapter1_01"
+          "text": "先帮家里交税干活",
+          "path": "C",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你陪父亲去交人头税，又被拉去服劳役。回到家时，天已经黑了。"
+            }
+          ]
         }
       ],
-      "historyPause": {
-        "trigger": true,
-        "event": "西班牙殖民统治",
-        "examPoints": ["2.4.2.1 东南亚沦为殖民地"],
-        "nextScene": "chapter1_01",
-        "staticAnalysis": {
-          "experience": "你选择「{choice}」。面对西班牙殖民统治下的马尼拉，你正站在民族意识觉醒的起点——是否回应黎萨的和平号召，是你革命道路上的第一个分岔口。",
-          "history": "自1521年麦哲伦抵达菲律宾群岛起，西班牙逐步征服这片土地，统治超过三百年。殖民者推行天主教化、征收贡税、垄断经济，菲律宾人民长期处于被压迫地位。19世纪，随着民族资本与知识分子群体的成长，民族意识开始萌发，黎萨等「启蒙者」用文字唤醒人民。",
-          "analysis": "西班牙殖民统治能延续三百多年，一是靠军事与教会的紧密结合，二是菲律宾长期缺乏统一的民族意识。黎萨创立菲律宾同盟、主张和平改良，是民族觉醒的第一声——但殖民者用逮捕与流放回应和平，预示着武装斗争不可避免。",
-          "question": "西班牙殖民统治延续三百多年，为什么直到19世纪末才爆发大规模民族运动？"
-        }
-      }
+      "task": {
+        "id": "T1",
+        "type": "single",
+        "exam": "2.2.2.2",
+        "label": "宣传运动",
+        "prompt": "「宣传运动」用什么方法唤醒菲律宾人？",
+        "options": [
+          "创办报刊、发表文章，揭露殖民者的面目",
+          "发动武装起义，推翻殖民政府",
+          "请求美国出兵帮忙"
+        ],
+        "answer": 0,
+        "hint": "宣传运动是在西班牙进行的，参加的多是受过西方教育的知识分子。",
+        "explain": "1880至1895年，黎萨带领在西班牙的菲律宾人展开「宣传运动」：创办报刊，撰写及发表文章，揭露殖民主义者的面目。"
+      },
+      "archive": {
+        "title": "宣传运动",
+        "textbook": "1880至1895年，黎萨带领在西班牙的菲律宾人展开「宣传运动」。创办报刊，撰写及发表文章，揭露殖民主义者的面目。",
+        "why": "受过西方教育的中产阶级，最先想用和平方式争取权利。",
+        "think": "黎萨为什么选择写文章，而不是拿起武器？",
+        "extend": "黎萨写了两部小说《不许犯我》（又译《社会毒瘤》）和《起义者》，揭露殖民统治和教会的黑暗，在菲律宾秘密流传。"
+      },
+      "next": "chapter1_01"
     },
     {
       "id": "chapter1_01",
-      "chapter": 1,
-      "title": "黎萨的被捕",
+      "chapter": 2,
+      "title": "黎萨被捕",
       "year": 1892,
       "location": "马尼拉",
       "background": "assets/backgrounds/03_rizal_arrest.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "7月6日，一个震惊菲律宾的消息传来——黎萨被捕了！"
+          "text": "1892年7月6日，一个震惊菲律宾的消息传来——黎萨被捕了！"
         },
         {
           "speaker": "newspaper",
           "name": "报纸",
-          "text": "「西班牙总督下令逮捕黎萨先生，说在他的行李中搜出反对教会的传单，要把他流放到达比丹（Dapitan）……」"
+          "text": "「总督下令逮捕黎萨，称在他的行李中搜出反对教会的传单，将他流放达比丹。」"
         },
         {
           "speaker": "citizen",
           "name": "路人",
-          "text": "黎萨只是写了书，为什么要抓他？"
+          "text": "他只是写文章、讲道理，为什么要抓他？"
         },
         {
           "speaker": "narrator",
-          "text": "消息像野火一样蔓延。人们议论纷纷，有人愤怒，有人恐惧，有人沉默。"
-        },
-        {
-          "speaker": "narrator",
-          "text": "毕竟，黎萨是第一个站出来争取菲律宾民族权利的人，人民称他为「国父」。他组织的「菲律宾同盟」，主张与西班牙殖民政府合作，通过和平方式争取民族权利。他的被捕，让无数人第一次怀疑：和平的道路，真的走得通吗？"
+          "text": "黎萨回国才几天。用和平方式争取权利的路，好像一下子被堵死了。"
         }
       ],
-      "choices": [
-        {
-          "text": "为黎萨的遭遇感到愤怒",
-          "effects": { "hope": 5, "support": 10, "fear": -5 },
-          "score": 65,
-          "scores": { "historicalJudgment": 70, "revolutionaryWill": 85, "teamResponsibility": 60 },
-          "endingTraits": { "courage": 2, "compassion": 1 },
-          "next": "chapter1_02"
-        },
-        {
-          "text": "担心自己也会受到牵连",
-          "effects": { "fear": 10, "hope": -5 },
-          "score": 40,
-          "scores": { "historicalJudgment": 55, "revolutionaryWill": 35, "teamResponsibility": 55 },
-          "endingTraits": { "compassion": 1 },
-          "next": "chapter1_02"
-        },
-        {
-          "text": "想要寻找更多像黎萨一样的人",
-          "effects": { "support": 5, "leadership": 5 },
-          "score": 70,
-          "scores": { "historicalJudgment": 95, "revolutionaryWill": 85, "teamResponsibility": 90 },
-          "endingTraits": { "leadership": 2, "loyalty": 1 },
-          "next": "chapter1_02"
-        }
-      ]
+      "next": "chapter1_02"
     },
     {
       "id": "chapter1_02",
-      "chapter": 1,
+      "chapter": 2,
       "title": "卡地普南的诞生",
       "year": 1892,
       "location": "马尼拉敦洛区",
@@ -138,422 +179,680 @@ const storyData = {
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "黎萨被捕的第二天晚上，一个名叫波尼法寿的人在马尼拉秘密召集同志。"
+          "text": "黎萨被捕的第二天晚上，敦洛区一间小屋里亮着油灯。"
         },
         {
           "speaker": "narrator",
-          "text": "他出身贫寒，做过小贩，后来在洋行当职员，靠自学读了许多书，一心想为民族争取自由。"
+          "text": "召集大家的人叫波尼法寿。他出身贫寒，做过小贩，靠自学读了许多书。"
         },
         {
           "speaker": "bonifacio",
           "name": "波尼法寿",
-          "portrait": "assets/characters/bonifacio.png",
-          "text": "同胞们！西班牙人的压迫已经够久了。我们要团结起来，建立一个秘密组织——卡地普南！"
-        },
-        {
-          "speaker": "member",
-          "name": "成员",
-          "text": "波尼法寿先生，我们该如何做？"
+          "text": "和平的路走不通了。我们要秘密组织起来，用武装革命推翻殖民政府！",
+          "portrait": "assets/characters/bonifacio.png"
         },
         {
           "speaker": "bonifacio",
           "name": "波尼法寿",
-          "text": "我们要解放我们的祖国。但首先，我们需要更多像你这样的人加入。"
-        },
-        {
-          "speaker": "narrator",
-          "text": "他看着你，等待你的回答。"
+          "text": "这个组织，就叫「卡地普南」。你愿意加入吗？",
+          "portrait": "assets/characters/bonifacio.png"
         }
       ],
       "choices": [
         {
           "text": "立刻加入卡地普南",
-          "effects": { "support": 15, "trust": 10, "alert": -5 },
-          "score": 90,
-          "scores": { "historicalJudgment": 85, "revolutionaryWill": 100, "teamResponsibility": 85 },
-          "endingTraits": { "loyalty": 2, "courage": 1 },
-          "items": ["katipunan_password"],
-          "next": "chapter2_01"
+          "path": "A",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你在油灯下宣誓入会。从今天起，你有了一个秘密身份。"
+            }
+          ]
         },
         {
-          "text": "犹豫，想要了解更多",
-          "effects": { "fear": 5, "support": 5 },
-          "score": 55,
-          "scores": { "historicalJudgment": 90, "revolutionaryWill": 70, "teamResponsibility": 80 },
-          "endingTraits": { "politicalSense": 2 },
-          "next": "chapter2_01"
+          "text": "先观望，看清局势再说",
+          "path": "B",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你没有马上答应，但记住了这里的暗号。你想先看看，这条路能走多远。"
+            }
+          ]
         },
         {
-          "text": "拒绝，保持距离",
-          "effects": { "fear": 10, "support": -5 },
-          "score": 25,
-          "scores": { "historicalJudgment": 45, "revolutionaryWill": 25, "teamResponsibility": 55 },
-          "endingTraits": { "compassion": 1 },
-          "next": "chapter2_01"
+          "text": "拒绝，留在家里照顾家人",
+          "path": "C",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你摇摇头离开了。家里还有老人和弟妹，你不敢拿全家人的命去赌。"
+            }
+          ]
         }
       ],
-      "historyPause": {
-        "trigger": true,
-        "event": "卡地普南成立",
-        "historyId": "katipunan_founding",
-        "examPoints": ["2.4.2.2 卡地普南武装斗争"],
-        "nextScene": "chapter2_01",
-        "staticAnalysis": {
-          "experience": "你选择「{choice}」。面对波尼法寿的召唤，你的决定折射出你对和平改良与武装斗争道路的取舍——这正是1892年许多菲律宾青年面临的历史抉择。",
-          "history": "1892年7月，黎萨被捕流放达比丹。7月7日晚，出身平民的波尼法寿在马尼拉创立秘密革命组织「卡地普南」（Katipunan），以团结、友爱、平等为口号，主张通过武装斗争推翻西班牙殖民统治。卡地普南发展迅速，会员遍布各阶层，逐渐成为民族革命的核心力量。",
-          "analysis": "黎萨的和平改良受挫，证明殖民者不会轻易让步；波尼法寿以平民身份组织武装革命，代表民族运动从「上层改良」转向「底层革命」。卡地普南的兴起，是菲律宾民族觉醒从思想到行动的质变。",
-          "question": "为什么黎萨的和平改良失败后，波尼法寿要建立秘密武装组织卡地普南？两条道路有何不同？"
-        }
-      }
+      "task": {
+        "id": "T2",
+        "type": "order",
+        "exam": "2.2.2.2–2.2.2.3",
+        "label": "时间排序",
+        "prompt": "1892年发生了这三件事。请按先后顺序依次点选：",
+        "options": [
+          "黎萨被捕，流放达比丹",
+          "波尼法寿等人秘密组成「卡地普南」",
+          "黎萨回国组织「菲律宾同盟」"
+        ],
+        "answer": [
+          2,
+          0,
+          1
+        ],
+        "hint": "黎萨回国后先做了什么？波尼法寿是在黎萨被捕的「第二天晚上」才召集同志的。",
+        "explain": "1892年7月：黎萨回国组织菲律宾同盟 → 7月6日黎萨被捕流放 → 7月7日晚，波尼法寿等人成立卡地普南。和平的路被堵死，武装斗争随之出现。"
+      },
+      "archive": {
+        "title": "从菲律宾同盟到卡地普南",
+        "textbook": "黎萨回国组织「菲律宾同盟」，主张与西班牙殖民地政府合作，争取民族权利。1892年，波尼法寿等人秘密组成武装革命团体「卡地普南」。",
+        "why": "黎萨一回国就被捕，和平改良的路被堵死，人们开始转向武装斗争。",
+        "think": "菲律宾同盟和卡地普南的主张有什么不同？",
+        "extend": "卡地普南的全称意思是「民族之子最崇高、最受尊敬的协会」，会员分三级，入会要宣誓保守秘密。"
+      },
+      "next": "chapter2_01"
     },
     {
       "id": "chapter2_01",
-      "chapter": 2,
-      "title": "秘密被发现",
+      "chapter": 3,
+      "title": "起义爆发",
       "year": 1896,
       "location": "普加德劳因",
       "background": "assets/backgrounds/04_cry_pugad_lawin.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "1896年8月19日，一名卡地普南成员把组织的秘密告诉了姐姐，消息很快传到西班牙神父耳中。"
+          "text": "四年过去，卡地普南的会员越来越多。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "1896年8月19日，组织的秘密被泄露，殖民当局开始大搜捕。"
         },
         {
           "speaker": "jacinto",
           "name": "雅辛托",
-          "portrait": "assets/characters/jacinto.png",
-          "text": "我们必须立即行动！西班牙人已经知道我们的存在了！"
+          "text": "西班牙人已经知道我们了！再不行动，大家都会被捕！",
+          "portrait": "assets/characters/jacinto.png"
+        },
+        {
+          "speaker": "narrator",
+          "text": "8月23日，会员聚集在马尼拉北郊的普加德劳因。"
         },
         {
           "speaker": "bonifacio",
           "name": "波尼法寿",
-          "text": "那就让他们知道吧！是时候发动革命了！"
+          "text": "撕掉你们的税证！喊出我们的口号——Mabuhay ang Pilipinas！菲律宾万岁！",
+          "portrait": "assets/characters/bonifacio.png"
         },
         {
           "speaker": "narrator",
-          "text": "8月23日深夜，卡地普南成员聚集在 Pugad Lawin 的一户人家。"
-        },
-        {
-          "speaker": "narrator",
-          "text": "波尼法寿拿起 cedula（税证），撕成了碎片。"
-        },
-        {
-          "speaker": "bonifacio",
-          "name": "波尼法寿",
-          "text": "这是革命的信号！撕裂你们的 cedula，喊出你们的口号——'Mabuhay ang Pilipinas!' 菲律宾万岁！"
-        },
-        {
-          "speaker": "narrator",
-          "text": "人群中爆发出震天的呐喊声。这就是著名的「普加德劳因呐喊」（Cry of Pugad Lawin）。"
+          "text": "众人撕碎税证，高呼口号。这就是「普加德劳因呐喊」，武装起义爆发了。"
         }
       ],
       "choices": [
         {
-          "text": "跟着大家一起撕碎税证",
-          "effects": { "support": 15, "hope": 10, "fear": -5 },
-          "score": 85,
-          "scores": { "historicalJudgment": 95, "revolutionaryWill": 100, "teamResponsibility": 90 },
-          "endingTraits": { "courage": 2, "riskTaking": 2 },
-          "next": "chapter3_01"
+          "text": "跟着大家撕碎税证",
+          "path": "A",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你撕碎了税证。从这一刻起，你不再是殖民政府眼中的顺民。"
+            }
+          ]
         },
         {
-          "text": "犹豫着，但最终加入了",
-          "effects": { "support": 10, "fear": 5 },
-          "score": 65,
-          "scores": { "historicalJudgment": 85, "revolutionaryWill": 80, "teamResponsibility": 80 },
-          "endingTraits": { "loyalty": 2, "courage": 1 },
-          "next": "chapter3_01"
+          "text": "犹豫后加入，负责传递消息",
+          "path": "B",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你没有拿起刀，却在村子之间来回送信。革命需要的，不只是战士。"
+            }
+          ]
         },
         {
-          "text": "后退，选择旁观",
-          "effects": { "fear": 10, "support": -5 },
-          "score": 30,
-          "scores": { "historicalJudgment": 50, "revolutionaryWill": 25, "teamResponsibility": 50 },
-          "endingTraits": { "politicalSense": 1, "compassion": 1 },
-          "next": "chapter3_01"
+          "text": "躲回家中保护家人",
+          "path": "C",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你连夜赶回家。几天后宪兵进村搜查，你把家人藏进了稻田。"
+            }
+          ]
         }
       ],
-      "historyPause": {
-        "trigger": true,
-        "event": "普加德劳因呐喊",
-        "historyId": "cry_event",
-        "examPoints": ["2.4.2.2 卡地普南武装斗争爆发"],
-        "nextScene": "chapter3_01",
-        "staticAnalysis": {
-          "experience": "你选择「{choice}」。当税证被撕裂的那一刻，革命的钟声已为你而鸣——你的选择，决定了你以何种姿态投身这场民族战争。",
-          "history": "1896年8月，卡地普南的秘密被泄露，殖民当局开始搜捕会员。8月23日（另一说为8月26日），波尼法寿在马尼拉北郊的普加德劳因（Pugad Lawin）召集会员，撕碎税证（cedula），高呼「菲律宾万岁」，宣告武装起义爆发，史称「普加德劳因呐喊」。各地随即响应，菲律宾革命全面展开。",
-          "analysis": "撕裂税证象征与西班牙殖民统治的彻底决裂——税证是殖民地身份与受压迫的凭证。革命从地下走向公开，正是「秘密组织→武装起义」路径的必然结果。它的远因是1892年黎萨被捕流放：和平改良的路被堵死，波尼法寿等人才转向秘密结社与武装斗争。起义爆发时黎萨仍在世，他本人并不赞成仓促起义。",
-          "question": "为什么撕碎税证成为革命的标志性动作？它象征着什么？"
-        }
-      }
+      "task": {
+        "id": "T3",
+        "type": "match",
+        "exam": "2.2.2.2–2.2.2.3",
+        "label": "主张配对",
+        "prompt": "为两个组织配上它们的主张：",
+        "left": [
+          "菲律宾同盟",
+          "卡地普南"
+        ],
+        "options": [
+          "以武装革命推翻殖民政府，建立革命政府",
+          "与殖民政府合作，争取民族权利"
+        ],
+        "answer": [
+          1,
+          0
+        ],
+        "hint": "黎萨主张和平合作；波尼法寿主张武装革命。",
+        "explain": "菲律宾同盟（黎萨）主张与西班牙殖民地政府合作，争取民族权利；卡地普南（波尼法寿）号召人民以武装革命推翻殖民政府，建立革命政府。"
+      },
+      "archive": {
+        "title": "卡地普南起义",
+        "textbook": "1896年，这组织号召人民以武装革命推翻殖民政府，建立革命政府。",
+        "why": "秘密被泄露后搜捕开始，起义只能提前爆发。",
+        "think": "撕碎税证象征什么？",
+        "extend": "税证（cedula）是西班牙殖民政府发给缴纳人头税者的证明，成年人必须随身携带。起义日期另一说为8月26日。"
+      },
+      "next": "chapter3_01"
     },
     {
       "id": "chapter3_01",
-      "chapter": 3,
-      "title": "革命战争",
+      "chapter": 4,
+      "title": "黎萨遇害",
       "year": 1896,
-      "location": "吕宋岛",
-      "background": "assets/backgrounds/05_battle_jungle.jpg",
+      "location": "马尼拉",
+      "background": "assets/backgrounds/03_rizal_arrest.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "革命爆发后，菲律宾各地爆发起义。你作为一名战士，加入了战斗。"
+          "text": "起义爆发后，各地纷纷响应，但西班牙军队装备精良，战事并不顺利。"
         },
         {
           "speaker": "narrator",
-          "text": "但战争并不顺利……西班牙人的装备优于我们。"
+          "text": "黎萨并没有参加起义。他认为仓促起义会失败，却仍被捕，关进圣地亚哥堡。"
         },
         {
           "speaker": "narrator",
-          "text": "1896年12月26日，更沉重的消息传来——西班牙军事法庭指控黎萨涉及武装革命事件，判处他死刑，尽管他本人并不赞成这场起义。"
+          "text": "1896年12月26日，西班牙军事法庭指控黎萨涉及武装革命事件，判他死刑。"
         },
         {
           "speaker": "narrator",
-          "text": "12月30日清晨，在马尼拉的巴贡巴扬刑场，黎萨面朝大海，慷慨就义。他的死激起了更强烈的反抗，也使他成为菲律宾民族运动的象征。"
+          "text": "12月30日清晨，黎萨在马尼拉的巴贡巴扬刑场就义。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "他的死激起了更强烈的反抗，也使他成为菲律宾民族运动的象征。"
         }
       ],
       "choices": [
         {
-          "text": "坚守阵地",
-          "effects": { "hope": 10, "weapon": -2 },
-          "score": 75,
-          "scores": { "historicalJudgment": 60, "revolutionaryWill": 100, "teamResponsibility": 55 },
-          "endingTraits": { "courage": 2, "loyalty": 1 },
-          "next": "chapter4_01"
+          "text": "冒险到刑场附近，送他最后一程",
+          "path": "D",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你挤在人群后面，看着他倒下。你握紧拳头：这笔账，总有一天要算。"
+            }
+          ]
         },
         {
-          "text": "撤退保存实力",
-          "effects": { "fear": 5, "support": -5, "food": 5 },
-          "score": 45,
-          "scores": { "historicalJudgment": 95, "revolutionaryWill": 75, "teamResponsibility": 100 },
-          "endingTraits": { "leadership": 2, "politicalSense": 2, "compassion": 1 },
-          "next": "chapter4_01"
+          "text": "把他的书藏好，留给后人",
+          "path": "A",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你把他的小说包好，埋在屋后。总有一天，大家能公开读它。"
+            }
+          ]
+        },
+        {
+          "text": "不敢靠近，留在家里",
+          "path": "C",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你在家里坐了一整夜。你明白了：殖民者连讲道理的人也不放过。"
+            }
+          ]
         }
-      ]
+      ],
+      "task": {
+        "id": "T4",
+        "type": "judge",
+        "exam": "2.2.2.2",
+        "label": "史实／误解",
+        "prompt": "判断下面三句话：是史实，还是误解？",
+        "options": [
+          "黎萨被西班牙政府指控涉及武装革命事件而遭判死刑",
+          "黎萨之死引发了1896年8月的起义",
+          "黎萨被菲律宾人称为「国父」"
+        ],
+        "answer": [
+          true,
+          false,
+          true
+        ],
+        "hint": "起义是哪一个月爆发的？黎萨又是哪一个月遇害的？",
+        "explain": "起义在1896年8月爆发，黎萨12月才遇害，他的死不可能「引发」8月的起义。"
+      },
+      "archive": {
+        "title": "黎萨之死",
+        "textbook": "1896年，黎萨被西班牙政府指控涉及武装革命事件而遭判死刑。黎萨第一个出来争取菲律宾民族权力，因此被菲律宾人称为「国父」。",
+        "why": "他本人反对仓促起义，却被当成主谋处死，反而成了民族运动的象征。",
+        "think": "黎萨没有参加起义，殖民政府为什么还要处死他？",
+        "extend": "起义爆发时，黎萨正要以志愿军医身份前往古巴，途中被捕押回马尼拉受审。"
+      },
+      "next": "chapter4_01"
     },
     {
       "id": "chapter4_01",
-      "chapter": 4,
-      "title": "特赫雷斯会议",
+      "chapter": 5,
+      "title": "革命党内部分裂",
       "year": 1897,
       "location": "特赫雷斯",
       "background": "assets/backgrounds/06_tejeros_convention.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "1897年3月，卡地普南内部出现分裂。支持波尼法寿的 Magdiwang 派与支持阿谨纳度的 Magdalo 派产生了分歧。"
+          "text": "1897年3月，革命领袖在甲米地的特赫雷斯开会，商量成立革命政府。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "会上分成两派：支持波尼法寿的 Magdiwang 派，和支持阿谨纳度的 Magdalo 派。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "投票结果，阿谨纳度当选领袖。波尼法寿当选内政部长，却被人当众质疑资格。"
+        },
+        {
+          "speaker": "bonifacio",
+          "name": "波尼法寿",
+          "text": "这样的选举，我不承认！",
+          "portrait": "assets/characters/bonifacio.png"
+        },
+        {
+          "speaker": "narrator",
+          "text": "革命党内部，就这样分裂了。"
         }
       ],
-      "choices": [],
-      "historyPause": {
-        "trigger": true,
-        "event": "特赫雷斯会议",
-        "historyId": "tejeros_event",
-        "examPoints": ["2.4.2.3 菲律宾独立经过"],
-        "nextScene": "chapter5_01",
-        "staticAnalysis": {
-          "experience": "革命进入1897年，你在军营中听到卡地普南分裂的消息。内部权力的争夺，比西班牙人的子弹更让革命者心痛。",
-          "history": "1897年3月22日，卡地普南在甲米地特赫雷斯召开大会，讨论成立革命政府。大会选举产生了以阿谨纳度为首的政府，波尼法寿当选内政部长，却被人当众质疑资格，他愤而宣布大会结果无效。革命领导层出现严重分裂。",
-          "analysis": "革命的胜利曙光下，地区派系与权力之争撕裂了卡地普南。阿谨纳度代表的甲米地集团与波尼法寿代表的平民阶层分歧公开化——这场内部分裂，为日后波尼法寿被处决埋下伏笔，也大大削弱了革命力量。",
-          "question": "特赫雷斯会议上革命阵营的分裂，对菲律宾革命造成了什么后果？"
+      "choices": [
+        {
+          "text": "支持波尼法寿",
+          "path": "A",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你站到了波尼法寿身边。可你也看到，对面同样是为国流血的同胞。"
+            }
+          ]
+        },
+        {
+          "text": "支持阿谨纳度",
+          "path": "B",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你认为革命需要会打仗的新领袖，跟着阿谨纳度的人离开了会场。"
+            }
+          ]
+        },
+        {
+          "text": "谁也不支持，只求团结",
+          "path": "C",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你大喊：「别吵了，敌人是西班牙！」可是，没有人听你的。"
+            }
+          ]
         }
-      }
+      ],
+      "task": {
+        "id": "T5",
+        "type": "single",
+        "exam": "2.2.2.3",
+        "label": "内部分裂",
+        "prompt": "革命党内部分裂之后，接着发生了什么？",
+        "options": [
+          "革命党立即把西班牙人赶走",
+          "新领导人与殖民政府和谈，放下武器",
+          "美国马上出兵帮助革命党"
+        ],
+        "answer": 1,
+        "hint": "看看课文：分裂之后，新领导人阿谨纳度做了什么？",
+        "explain": "课文：「不久，革命党内部分裂，新领导人（阿谨纳度）与殖民政府和谈，放下武器。」"
+      },
+      "archive": {
+        "title": "内部分裂",
+        "textbook": "不久，革命党内部分裂。",
+        "why": "领导层争夺领导权，波尼法寿后来被处死，革命力量大大削弱。",
+        "think": "内部分裂对革命有什么影响？",
+        "extend": "特赫雷斯会议在1897年3月22日举行。会后波尼法寿拒绝承认结果，被阿谨纳度政府以叛乱罪逮捕。"
+      },
+      "next": "chapter5_01"
     },
     {
       "id": "chapter5_01",
       "chapter": 5,
-      "title": "波尼法寿的审判",
+      "title": "延伸：波尼法寿受审",
       "year": 1897,
       "location": "甲米地马拉贡顿",
       "background": "assets/backgrounds/07_bonifacio_trial.jpg",
+      "optional": true,
+      "skipPrompt": {
+        "text": "延伸幕：旁听波尼法寿受审（课外内容，不计分，可跳过）",
+        "enter": "旁听受审",
+        "skip": "跳过，继续主线",
+        "skipTo": "chapter5_02"
+      },
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "一场不公正的审判正在上演……"
+          "text": "1897年4月，波尼法寿被阿谨纳度政府逮捕，罪名是叛乱。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "5月，他在马拉贡顿接受革命政府的军事法庭审判。"
+        },
+        {
+          "speaker": "citizen",
+          "name": "证人甲",
+          "text": "他不承认新政府，还想另立领导，这就是叛乱！"
+        },
+        {
+          "speaker": "member",
+          "name": "证人乙",
+          "text": "他是卡地普南的创建者。有分歧，难道不能坐下来谈吗？"
+        },
+        {
+          "speaker": "narrator",
+          "text": "法庭判他死刑。1897年5月10日，波尼法寿和弟弟遇害，年仅33岁。"
         }
       ],
-      "choices": [],
-      "historyPause": {
-        "trigger": true,
-        "event": "波尼法寿审判",
-        "examPoints": ["2.4.2.3 菲律宾独立经过"],
-        "nextScene": "chapter5_02",
-        "staticAnalysis": {
-          "experience": "你目睹了革命内部最黑暗的一幕——为革命点燃火种的领袖，被送上了自己人的审判席。",
-          "history": "1897年4月，波尼法寿拒绝承认特赫雷斯会议选出的政府，被以「叛乱」罪名逮捕。在军事法庭上，尽管证据薄弱，他仍被判死刑。1897年5月10日，波尼法寿与其弟遇害，年仅33岁。这位卡地普南的创建者，倒在了革命内部。",
-          "analysis": "波尼法寿之死暴露了革命阵营内部阶级与权力的深刻矛盾。阿谨纳度政府以「维护革命统一」之名处决波尼法寿，却永远背负了历史争议——内耗让革命付出了沉重代价。",
-          "question": "波尼法寿被处决对革命意味着什么？你认为革命内部应当如何处理权力分歧？"
-        }
-      }
+      "archive": {
+        "title": "延伸：革命者死在自己人手里",
+        "extendOnly": true,
+        "textbook": "不久，革命党内部分裂。",
+        "why": "卡地普南的创建者被革命政府处死，革命内部的裂痕更深。",
+        "think": "革命内部出现分歧时，应该怎样处理？"
+      },
+      "next": "chapter5_02"
     },
     {
       "id": "chapter5_02",
-      "chapter": 5,
-      "title": "和谈与决裂",
+      "chapter": 6,
+      "title": "边那巴多和约",
       "year": 1897,
       "location": "布拉干省边那巴多",
       "background": "assets/backgrounds/10_biak_na_bato.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "1897年底，革命陷入低谷。波尼法寿被处决后，卡地普南内部人心惶惶，西班牙殖民军的围剿也愈发猛烈。"
+          "text": "1897年下半年，西班牙军队步步进逼，革命军退到布拉干的山区。"
         },
         {
           "speaker": "narrator",
-          "text": "就在这时，革命的新领导人阿谨纳度做出了一个惊人的决定——与西班牙殖民政府和谈，放下武器。"
+          "text": "新领导人阿谨纳度在边那巴多的山洞营地，作出了一个惊人的决定。"
         },
         {
           "speaker": "aguinaldo",
           "name": "阿谨纳度",
-          "portrait": "assets/characters/aguinaldo.png",
-          "text": "我们打了这么久，伤亡惨重。如果西班牙愿意承认我们的权利，和平也许是另一种胜利。"
+          "text": "我们伤亡太重了。如果西班牙愿意让步，就先停战，保存力量。",
+          "portrait": "assets/characters/aguinaldo.png"
         },
         {
           "speaker": "narrator",
-          "text": "1897年12月，双方在布拉干的边那巴多（Biak-na-Bato）达成协议。西班牙殖民政府答应：不追究革命者的责任、给予赔偿，并承诺政治改革。"
+          "text": "12月，双方和谈：革命军放下武器，阿谨纳度离开菲律宾，流亡香港。"
         },
         {
           "speaker": "narrator",
-          "text": "阿谨纳度依约离开菲律宾，革命军放下了武器。但人们心中都埋着一个疑问——西班牙人会遵守承诺吗？"
+          "text": "西班牙答应：不追究革命者的责任，给予赔偿，并进行政治改革。"
         },
         {
           "speaker": "member",
-          "name": "成员",
-          "text": "西班牙人什么时候遵守过承诺？放下武器，就是把命运交到敌人手里！"
+          "name": "同伴",
+          "text": "西班牙人什么时候守过承诺？放下武器，就是把命交给敌人！"
         }
       ],
       "choices": [
         {
-          "text": "相信和谈，等待西班牙履行承诺",
-          "effects": { "hope": -5, "fear": -5 },
-          "score": 30,
-          "scores": { "historicalJudgment": 45, "revolutionaryWill": 35, "teamResponsibility": 70 },
-          "endingTraits": { "compassion": 2, "politicalSense": 1 },
-          "next": "chapter6_01"
+          "text": "相信和约，回家种田",
+          "path": "C",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你回到家乡。可是几个月过去，赔偿没来，改革也没有影子。"
+            }
+          ]
         },
         {
-          "text": "心存疑虑，暗中保留武装",
-          "effects": { "trust": 5, "weapon": 5 },
-          "score": 60,
-          "scores": { "historicalJudgment": 100, "revolutionaryWill": 85, "teamResponsibility": 95 },
-          "endingTraits": { "politicalSense": 3, "leadership": 1 },
-          "next": "chapter6_01"
+          "text": "交出武器，但暗中观察",
+          "path": "B",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你交出一把旧枪，把另一把藏进竹林。你在等，看西班牙会不会守信。"
+            }
+          ]
         },
         {
           "text": "拒绝放下武器，继续战斗",
-          "effects": { "support": 15, "alert": 10 },
-          "score": 90,
-          "scores": { "historicalJudgment": 65, "revolutionaryWill": 100, "teamResponsibility": 60 },
-          "endingTraits": { "riskTaking": 2, "courage": 2 },
-          "next": "chapter6_01"
+          "path": "D",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你和一群不肯投降的人留在山里。和约签了，你们的仗还没打完。"
+            }
+          ]
         }
       ],
-      "historyPause": {
-        "trigger": true,
-        "event": "边那巴多和约",
-        "examPoints": ["2.4.2.3 菲律宾独立经过"],
-        "nextScene": "chapter6_01",
-        "staticAnalysis": {
-          "experience": "你选择「{choice}」。放下武器还是坚持到底？1897年底的这个抉择，折射出革命在军事低谷中的两难处境。",
-          "history": "1897年12月，在西班牙军队围剿下革命陷入低谷，阿谨纳度与西班牙殖民政府签订《边那巴多和约》：革命者停火、放下武器，西班牙承诺给予赔偿并推行政治改革。阿谨纳度流亡香港，革命军解散。但西班牙并未真正履行承诺。",
-          "analysis": "和约暴露了殖民者的本质——承诺只是缓兵之计。革命力量在军事困境下选择妥协，表面上换得和平，实则将革命成果拱手让人。这也说明：在殖民者不改变统治结构的情况下，任何和谈都难以为民族争取真正的解放。",
-          "question": "阿谨纳度为何选择与西班牙和谈？《边那巴多和约》真的能带来和平吗？"
-        }
-      }
+      "task": {
+        "id": "T6",
+        "type": "multi",
+        "exam": "2.2.2.3",
+        "label": "和约内容",
+        "prompt": "西班牙在和约中答应了什么？（可多选）",
+        "options": [
+          "不追究革命者的责任",
+          "让菲律宾独立",
+          "给予赔偿",
+          "进行政治改革"
+        ],
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "hint": "西班牙答应了三件事，但其中没有「独立」。",
+        "explain": "西班牙答应不追究责任，并给予赔偿及政治改革。然而西班牙并没有实现承诺，革命再起。"
+      },
+      "archive": {
+        "title": "边那巴多和约",
+        "textbook": "新领导人（阿谨纳度）与殖民政府和谈，放下武器；西班牙答应不追究责任，并给予赔偿及政治改革。然而西班牙并没有实现承诺，革命再起。",
+        "why": "革命军陷入困境，想先换取喘息，却没有得到保障。",
+        "think": "只有承诺、没有保障的和约，可靠吗？",
+        "extend": "和约在1897年12月签订。也有革命者拒绝接受，例如中吕宋的马卡布罗斯，他没有随阿谨纳度流亡，继续抗争。"
+      },
+      "next": "chapter6_01"
     },
     {
       "id": "chapter6_01",
-      "chapter": 6,
-      "title": "独立宣言",
+      "chapter": 7,
+      "title": "美西战争与独立宣言",
       "year": 1898,
       "location": "甲米地",
       "background": "assets/backgrounds/08_independence_declaration.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "正如许多人担心的那样——西班牙并没有兑现承诺！赔偿没有到位，政治改革也毫无踪影。"
+          "text": "西班牙没有兑现承诺，愤怒的菲律宾人再次拿起武器，革命再起。"
         },
         {
           "speaker": "narrator",
-          "text": "愤怒的菲律宾人再次拿起武器，革命再起！1898年4月，美国与西班牙因古巴问题开战；5月，美国舰队在马尼拉湾击败西班牙舰队，阿谨纳度随即从香港回国，重新领导革命。"
+          "text": "1898年4月，美国与西班牙因古巴问题爆发战争。"
         },
         {
           "speaker": "narrator",
-          "text": "1898年6月12日，阿谨纳度在甲米地宣布菲律宾独立！"
+          "text": "5月，美国舰队在马尼拉湾击败西班牙舰队，阿谨纳度随即从香港回国。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "6月12日，阿谨纳度在甲米地宣布菲律宾独立，升起菲律宾国旗。"
+        },
+        {
+          "speaker": "aguinaldo",
+          "name": "阿谨纳度",
+          "text": "美国人和我们一起打西班牙。等战争结束，菲律宾就自由了！",
+          "portrait": "assets/characters/aguinaldo.png"
         }
       ],
-      "choices": [],
-      "historyPause": {
-        "trigger": true,
-        "event": "菲律宾独立宣言",
-        "examPoints": ["2.4.2.3 菲律宾独立经过"],
-        "nextScene": "chapter7_01",
-        "staticAnalysis": {
-          "experience": "正如许多人担心的那样，西班牙没有兑现承诺。你在愤怒中重新拿起武器，迎来了革命的曙光。",
-          "history": "西班牙并未履行《边那巴多和约》的承诺，革命再起。1898年4月美西战争爆发，5月1日美国舰队在马尼拉湾大败西班牙舰队。6月12日，阿谨纳度在甲米地宣布菲律宾独立，发表《独立宣言》，升起菲律宾国旗。",
-          "analysis": "独立宣言是菲律宾民族三百多年反抗的里程碑——但它的实现，离不开美西战争的外部契机。菲律宾靠自己的战争争取独立，却在列强介入下陷入新的变局：独立的旗帜已升起，真正的自由仍待争取。",
-          "question": "菲律宾于1898年6月宣布独立，但为什么独立并没有真正实现？"
+      "choices": [
+        {
+          "text": "相信美国会帮我们独立",
+          "path": "C",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你跟着人群欢呼。你以为，苦日子终于要结束了。"
+            }
+          ]
+        },
+        {
+          "text": "和美国合作，但保持戒心",
+          "path": "B",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你加入了革命军。你想：合作可以，但国家的命运要握在自己手里。"
+            }
+          ]
+        },
+        {
+          "text": "只信自己人，准备再战",
+          "path": "D",
+          "aftermath": [
+            {
+              "speaker": "narrator",
+              "text": "你擦亮了藏起来的枪。赶走一个殖民者，谁知道会不会再来一个？"
+            }
+          ]
         }
-      }
+      ],
+      "next": "chapter7_01"
     },
     {
       "id": "chapter7_01",
       "chapter": 7,
-      "title": "美西战争",
+      "title": "新的殖民者",
       "year": 1898,
-      "location": "马尼拉湾",
+      "location": "马尼拉",
       "background": "assets/backgrounds/09_american_war.jpg",
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "美西战争还在继续。这场因古巴问题而起的战争，战火一路烧到了菲律宾。"
+          "text": "美国陆军陆续抵达，与菲律宾革命军一起包围马尼拉。"
         },
         {
           "speaker": "narrator",
-          "text": "美国军队来到了菲律宾，与卡地普南合作，共同对付西班牙殖民者。"
+          "text": "1898年8月，西班牙守军向美军投降，美军却不让菲律宾军队进城。"
         },
         {
           "speaker": "narrator",
-          "text": "美国陆军陆续抵达，与菲律宾革命军一起包围马尼拉。1898年8月，西班牙守军向美军投降，美军却不让菲律宾军队进城。"
+          "text": "12月，美国与西班牙签订和约，西班牙把菲律宾割让给美国。"
         },
         {
           "speaker": "narrator",
-          "text": "西班牙战败了！1898年12月，美西双方签署《巴黎条约》，西班牙将菲律宾割让给美国。"
-        },
-        {
-          "speaker": "narrator",
-          "text": "菲律宾人民赶走了西班牙殖民者，却迎来了新的殖民者——美国。独立的喜悦，很快被现实的阴影笼罩。"
+          "text": "谈判时，菲律宾的代表被拒于门外。菲律宾成为美国的殖民地。"
         }
       ],
-      "choices": [],
-      "historyPause": {
-        "trigger": true,
-        "event": "美西战争与美西合约",
-        "examPoints": ["2.4.2.3 菲律宾独立经过", "2.4.2.4 军人独裁的菲律宾"],
-        "nextScene": "ending",
-        "staticAnalysis": {
-          "experience": "赶走了西班牙殖民者，却在革命的终点迎来新的殖民者。你在历史的拐角处，目睹菲律宾独立的曲折命运。",
-          "history": "1898年12月10日，美西两国签订《巴黎条约》：西班牙将菲律宾、波多黎各、关岛割让给美国，美国支付2000万美元作为补偿。菲律宾人民刚赶走西班牙，又迎来美国的殖民统治，《独立宣言》成为一纸空文，美菲战争随后爆发。",
-          "analysis": "美西战争本质是列强争夺殖民地的战争。菲律宾被当作西班牙的战败品「转让」给美国，主权由大国交易——这揭示出，没有自主的国防与统一的力量，民族独立难以真正实现。此后美国统治菲律宾数十年，殖民实质未变。",
-          "question": "《巴黎条约》为什么没有征询菲律宾人的意见？这反映了列强怎样的殖民逻辑？"
-        }
-      }
+      "task": {
+        "id": "T7",
+        "type": "order",
+        "exam": "2.2.2.4",
+        "label": "因果链",
+        "prompt": "把这条因果链按先后顺序依次点选：",
+        "options": [
+          "美西签署合约",
+          "美国与卡地普南合作，打败西班牙",
+          "菲律宾成为美国殖民地",
+          "美国与西班牙因古巴问题爆发战争"
+        ],
+        "answer": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "hint": "先有战争，再合作打败西班牙，最后才是签约和结果。",
+        "explain": "1898年，美国与西班牙因古巴问题爆发战争，美国与卡地普南合作，打败西班牙。美西签署合约，菲律宾成为美国殖民地。"
+      },
+      "archive": {
+        "title": "西班牙殖民统治的结束",
+        "textbook": "1898年，美国与西班牙因古巴问题爆发战争，美国与卡地普南合作，打败西班牙。美西签署合约，菲律宾成为美国殖民地。",
+        "why": "菲律宾人赶走了西班牙，命运却由两个大国在谈判桌上决定。",
+        "think": "为什么「合作」的结果，是换了一个殖民者？",
+        "extend": "这份和约就是1898年12月的《巴黎条约》。1899年美菲战争爆发，菲律宾直到1946年才获得独立。"
+      },
+      "next": "ending"
     },
     {
       "id": "ending",
-      "chapter": "ending",
-      "title": "革命报告",
-      "year": 1946,
+      "chapter": 8,
+      "title": "你的结局",
+      "year": "结局",
       "location": "菲律宾",
       "background": "assets/backgrounds/01_prologue_manila.jpg",
+      "isEnding": true,
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "革命结束了，但菲律宾的道路依然漫长……"
+          "text": "革命结束了。可是菲律宾真正的独立之路，还很漫长……"
         }
-      ],
-      "choices": [],
-      "isEnding": true
+      ]
     }
+  ],
+  "endings": {
+    "A": {
+      "title": "波尼法寿的同志",
+      "sub": "平民的革命，不肯熄灭的火。",
+      "fate": "你坚持平民革命，亲眼看着领袖死在自己人手里，仍然继续战斗。",
+      "real": "雅辛托是波尼法寿最亲密的战友。波尼法寿死后，他仍在内湖省坚持抗争，1899年因疟疾病逝，年仅23岁。",
+      "portrait": "bonifacio",
+      "video": "assets/endings/ending_A.mp4",
+      "frame": "assets/endings/frame_A.jpg"
+    },
+    "B": {
+      "title": "共和国的军官",
+      "sub": "合作与戒心之间，国家的命运。",
+      "fate": "你跟随新政府，1898年见证了独立宣言，第二年却要拿起武器对抗美军。",
+      "real": "阿谨纳度在1899年领导菲律宾人抵抗美国，展开美菲战争，1901年被美军俘虏。",
+      "portrait": "aguinaldo",
+      "video": "assets/endings/ending_B.mp4",
+      "frame": "assets/endings/frame_B.jpg"
+    },
+    "C": {
+      "title": "守护家园的人",
+      "sub": "没有上战场，也逃不开时代。",
+      "fate": "你没有拿起武器，却一样要交税、服劳役。1898年以后，统治者换成了美国。",
+      "real": "这是大多数普通菲律宾人的经历：先受西班牙沉重的赋税和劳役之苦，再经历美国的殖民统治。",
+      "portrait": null,
+      "video": "assets/endings/ending_C.mp4",
+      "frame": "assets/endings/frame_C.jpg"
+    },
+    "D": {
+      "title": "不肯放下武器的人",
+      "sub": "和约签了，仗还没打完。",
+      "fate": "和约签订以后，你仍然留在山区，继续武装抗争。",
+      "real": "边那巴多和约后，中吕宋的马卡布罗斯拒绝放下武器，没有随阿谨纳度流亡，1898年4月在打拉成立临时革命政府。",
+      "portrait": null,
+      "video": "assets/endings/ending_D.mp4",
+      "frame": "assets/endings/frame_D.jpg"
+    }
+  },
+  "review": [
+    "和平改良和武装斗争，各有什么代价？",
+    "用一句话说明：菲律宾为什么没有在1898年真正独立？"
   ]
-}
+};

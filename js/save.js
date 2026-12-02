@@ -37,9 +37,10 @@ class SaveSystem {
     return {
       saveId,
       playerName: String((state && state.playerName) || '革命者').slice(0, 20),
-      currentScene: String((state && state.currentScene) || 'prologue_01'),
+      currentScene: String((state && state.currentScene) || 'intro_01'),
       chapter: (state && state.currentChapter) || 0,
-      hope: (state && state.variables && state.variables.hope) || 0,
+      version: (state && state.version) || 1,
+      stars: Object.values((state && state.tasks) || {}).reduce((n, t) => n + (Number(t && t.stars) || 0), 0),
       updatedAt: Date.now(),
       state,
     };
@@ -180,7 +181,17 @@ class SaveSystem {
   selectSave(saveId) {
     const rec = this.getRecords().find(r => r.saveId === saveId);
     if (!rec || !rec.state) return false;
+    if (rec.state.version !== 2) {
+      // 旧版（2026-12 改版前）进度与新剧情不相容：保留昵称，从开场重新开始
+      const name = rec.state.playerName;
+      game.state = Utils.deepClone(game.defaultState);
+      game.state.playerName = name || '革命者';
+      this.setCurrentSaveId(saveId);
+      this.showNotification('旧版进度与新版剧情不相容，已从开场重新开始');
+      return true;
+    }
     game.state = rec.state;
+    if (!game.state.tasks) game.state.tasks = {};
     this.setCurrentSaveId(saveId);
     return true;
   }

@@ -1,0 +1,137 @@
+/* ===== v2 改版：任务卡、档案卡、HUD、结算（按 1366×768 投影设计） ===== */
+:root { --v2-ok: #7fb069; --v2-no: #d9725b; --v2-star: #f2c14e; }
+
+#chapter-display { color: var(--gold-light); }
+#star-display {
+  margin-left: auto;
+  margin-right: 18px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--v2-star);
+  text-shadow: 2px 2px 4px rgba(0,0,0,.8);
+}
+
+/* 卡片浮层：背景半透明，仍看得到场景图 */
+#v2-overlay { background: rgba(20, 10, 6, .55); }
+.v2-card {
+  width: min(860px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: rgba(44, 24, 16, .97);
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 16px 28px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.6);
+}
+.v2-card h2 { color: var(--gold); font-size: 1.6rem; margin-bottom: 10px; line-height: 1.35; }
+.v2-lead { font-size: 1.35rem; line-height: 1.55; margin-bottom: 10px; }
+.v2-badge {
+  display: inline-block; vertical-align: middle; margin-left: 6px;
+  font-size: .9rem; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid var(--gold); color: var(--gold-light); font-weight: 400;
+}
+
+/* 档案三行 */
+.v2-row { display: flex; gap: 12px; margin: 6px 0; font-size: 1.3rem; line-height: 1.55; }
+.v2-row b { flex: none; color: var(--gold-light); min-width: 5.2em; }
+.v2-row.tb { background: rgba(212,165,116,.13); border-left: 5px solid var(--gold); padding: 8px 12px; border-radius: 4px; }
+.v2-ext { margin-top: 8px; font-size: 1.05rem; color: var(--text-secondary); }
+.v2-ext summary { cursor: pointer; color: var(--gold); }
+.v2-ext p { margin-top: 6px; line-height: 1.6; }
+.v2-exam { margin-top: 8px; font-size: .95rem; color: var(--text-secondary); }
+
+/* 按钮 */
+.v2-btn {
+  display: block; width: 100%; margin-top: 10px; padding: 10px;
+  background: var(--gold); color: var(--sepia-dark); border: none; border-radius: 8px;
+  font: inherit; font-size: 1.35rem; font-weight: 700; cursor: pointer;
+}
+.v2-btn:hover { background: var(--gold-light); }
+.v2-btn:disabled { opacity: .4; cursor: not-allowed; }
+.v2-btn.ghost { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
+.v2-btn-row { display: flex; gap: 14px; }
+.v2-btn-row .v2-btn { flex: 1; }
+.v2-link { background: none; border: none; color: var(--gold); font: inherit; font-size: 1.05rem; cursor: pointer; margin-top: 4px; }
+
+/* 选项 */
+.v2-opt {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  margin: 6px 0; padding: 8px 16px;
+  border: 2px solid var(--sepia-light); border-radius: 8px;
+  background: rgba(93,64,55,.45); color: var(--text-primary);
+  font: inherit; font-size: 1.3rem; line-height: 1.4; cursor: pointer;
+}
+.v2-opt:hover { border-color: var(--gold); }
+.v2-opt.sel { border-color: var(--gold); background: rgba(212,165,116,.25); }
+.v2-opt.small { font-size: 1.15rem; padding: 8px 12px; margin: 6px 0; }
+.v2-num {
+  flex: none; width: 1.7em; height: 1.7em; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold); color: var(--sepia-dark); font-weight: 700;
+}
+.v2-pair { margin: 4px 0 8px; }
+.v2-pair-l { font-size: 1.3rem; font-weight: 700; color: var(--gold-light); }
+.v2-judge { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 1.25rem; line-height: 1.45; }
+.v2-judge span { flex: 1; }
+.v2-tf {
+  flex: none; padding: 8px 16px; border-radius: 8px; border: 2px solid var(--sepia-light);
+  background: rgba(93,64,55,.45); color: var(--text-primary); font: inherit; font-size: 1.15rem; cursor: pointer;
+}
+.v2-tf.sel { border-color: var(--gold); background: var(--gold); color: var(--sepia-dark); font-weight: 700; }
+
+/* 提示与结果 */
+.v2-hint { margin: 8px 0; padding: 10px 14px; border-radius: 8px; background: rgba(127,176,105,.15); border: 2px dashed var(--v2-ok); font-size: 1.2rem; line-height: 1.55; }
+.v2-ok { font-size: 1.45rem; font-weight: 700; color: var(--v2-ok); margin: 6px 0; }
+.v2-no { font-size: 1.3rem; font-weight: 700; color: var(--v2-no); margin: 6px 0; }
+.v2-answer { margin: 6px 0; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--v2-ok); font-size: 1.15rem; line-height: 1.45; }
+.v2-answer b { color: var(--v2-ok); display: block; margin-bottom: 4px; }
+
+/* 结算 */
+.report-content { max-width: 860px; }
+.v2-score { text-align: center; font-size: 3rem; font-weight: 700; color: var(--v2-star); }
+.v2-score span { font-size: 1.6rem; color: var(--text-secondary); }
+.v2-note { text-align: center; color: var(--text-secondary); font-size: 1rem !important; }
+.v2-table { width: 100%; border-collapse: collapse; font-size: 1.15rem; margin: 6px 0 10px; }
+.v2-table td:nth-child(2) { padding-right: 24px; }
+#revolution-report .report-content { max-height: 92vh; padding: 22px 32px; }
+#revolution-report h2 { margin-bottom: 6px; }
+.v2-score { line-height: 1.1; }
+.v2-table td { padding: 5px 8px; border-bottom: 1px solid rgba(212,165,116,.25); }
+.v2-table td:nth-child(even) { text-align: right; white-space: nowrap; }
+#report-personality h3, #report-exam-mapping h3 { color: var(--gold); font-size: 1.4rem; margin: 12px 0 6px; }
+#report-exam-mapping ol { padding-left: 1.6em; font-size: 1.2rem; line-height: 1.7; }
+
+@media (max-width: 768px) {
+  .v2-card { padding: 16px 16px; max-height: 88vh; }
+  .v2-card h2 { font-size: 1.3rem; }
+  .v2-lead, .v2-row, .v2-opt { font-size: 1.1rem; }
+  .v2-row { flex-direction: column; gap: 2px; }
+  .v2-judge { flex-wrap: wrap; }
+  #star-display { font-size: 1.2rem; margin-right: 8px; }
+}
+
+/* 结算页宽屏两栏：左星星与题目，右结局与复盘（投影时不用滚动） */
+@media (min-width: 1000px) {
+  #revolution-report .report-content {
+    max-width: 1180px; width: 94vw;
+    display: grid; grid-template-columns: 1fr 1.15fr; column-gap: 32px;
+    grid-template-areas: "title title" "score ending" "stats ending" "stats review" "btns review" "lb lb";
+    align-content: start;
+  }
+  #revolution-report h2 { grid-area: title; }
+  #report-score { grid-area: score; }
+  #report-stats { grid-area: stats; }
+  #report-personality { grid-area: ending; }
+  #report-exam-mapping { grid-area: review; }
+  #report-leaderboard { grid-area: lb; }
+  #revolution-report .report-buttons { grid-area: btns; display: flex; gap: 14px; }
+  #revolution-report .report-buttons button { margin-top: 8px; }
+  #report-personality h3 { margin-top: 0; }
+  #revolution-report .v2-table { font-size: 1.1rem; margin-bottom: 0; }
+  #revolution-report .v2-table td { padding: 3px 8px; }
+  #revolution-report .report-content p, #revolution-report .v2-row { font-size: 1.12rem; line-height: 1.5; margin-bottom: 6px; }
+  #report-exam-mapping ol { font-size: 1.12rem; line-height: 1.5; }
+  #report-exam-mapping h3 { margin-top: 10px; }
+  #revolution-report .report-buttons { align-self: end; }
+}
+#report-leaderboard:empty { display: none; }

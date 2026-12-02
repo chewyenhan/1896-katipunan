@@ -1,94 +1,93 @@
-// 三维教学评分与结局人格计算（纯函数，兼容浏览器及 Node 测试）
+// v2 计分：星星只来自课文任务；人物结局只看个人选择（两者互不影响）
+// 纯函数，浏览器与 Node 测试共用
 const ScoringSystem = (() => {
-  const DIMENSIONS = ['historicalJudgment', 'revolutionaryWill', 'teamResponsibility'];
-  const WEIGHTS = { historicalJudgment: 0.40, revolutionaryWill: 0.35, teamResponsibility: 0.25 };
-  const LABELS = {
-    courage: '勇敢的战士',
-    loyalty: '忠诚的同志',
-    politicalSense: '精明的政治家',
-    riskTaking: '冒险的革命者',
-    compassion: '仁慈的理想主义者',
-    leadership: '天生的领袖'
-  };
-  const TIE_ORDER = ['leadership', 'politicalSense', 'loyalty', 'compassion', 'courage', 'riskTaking'];
+  const PATHS = ['A', 'B', 'C', 'D'];
 
-  function clamp(value) {
-    return Math.max(0, Math.min(100, value));
+  function sameArray(a, b) {
+    return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => v === b[i]);
   }
 
-  function resolveChoice(record, story) {
-    const scene = story && story.scenes && story.scenes.find(item => item.id === record.scene);
-    if (!scene || !Array.isArray(scene.choices)) return null;
-    return scene.choices.find(choice => choice.text === record.text) || scene.choices[record.choice] || null;
-  }
-
-  function getGrade(score) {
-    if (score >= 90) return { grade: 'S', prefix: '卓越的', cls: 'grade-s' };
-    if (score >= 80) return { grade: 'A', prefix: '成熟的', cls: 'grade-a' };
-    if (score >= 70) return { grade: 'B', prefix: '可靠的', cls: 'grade-b' };
-    if (score >= 60) return { grade: 'C', prefix: '成长中的', cls: 'grade-c' };
-    return { grade: 'D', prefix: '尚待觉醒的', cls: 'grade-d' };
-  }
-
-  function computeReport(records, story) {
-    const sums = Object.fromEntries(DIMENSIONS.map(key => [key, 0]));
-    const traits = Object.fromEntries(Object.keys(LABELS).map(key => [key, 0]));
-    const lastAwarded = Object.fromEntries(Object.keys(LABELS).map(key => [key, -1]));
-    let recognizedChoices = 0;
-
-    (records || []).forEach((record, position) => {
-      const choice = resolveChoice(record, story);
-      if (!choice || !choice.scores) {
-        console.warn('评分系统忽略无法识别的选择：', record);
-        return;
+  // 判断一次作答是否正确
+  function checkAnswer(task, response) {
+    if (!task) return false;
+    switch (task.type) {
+      case 'single':
+        return response === task.answer;
+      case 'multi': {
+        if (!Array.isArray(response)) return false;
+        const sort = arr => [...new Set(arr)].sort((x, y) => x - y);
+        return sameArray(sort(response), sort(task.answer));
       }
-      DIMENSIONS.forEach(key => { sums[key] += Number(choice.scores[key]) || 0; });
-      Object.entries(choice.endingTraits || {}).forEach(([key, value]) => {
-        if (!(key in traits)) return;
-        traits[key] += Number(value) || 0;
-        lastAwarded[key] = position;
-      });
-      recognizedChoices++;
-    });
-
-    if (!recognizedChoices) {
-      return {
-        complete: false,
-        recognizedChoices: 0,
-        dimensions: Object.fromEntries(DIMENSIONS.map(key => [key, 0])),
-        totalScore: null,
-        grade: null,
-        personalityKey: 'courage',
-        personalityLabel: LABELS.courage
-      };
+      case 'order':
+      case 'match':
+      case 'judge':
+        return sameArray(response, task.answer);
+      default:
+        return false;
     }
+  }
 
-    const dimensions = Object.fromEntries(
-      DIMENSIONS.map(key => [key, Math.round(clamp(sums[key] / recognizedChoices))])
-    );
-    const rawTotal = DIMENSIONS.reduce(
-      (total, key) => total + (sums[key] / recognizedChoices) * WEIGHTS[key], 0
-    );
-    const totalScore = Math.round(clamp(rawTotal));
-    const personalityKey = Object.keys(LABELS).sort((a, b) =>
-      traits[b] - traits[a] ||
-      lastAwarded[b] - lastAwarded[a] ||
-      TIE_ORDER.indexOf(a) - TIE_ORDER.indexOf(b)
-    )[0];
+  // 第一次答对 3 星；看提示后答对 2 星；两次都错 1 星（已看过正确答案）
+  function starsFor(correctOnAttempt) {
+    if (correctOnAttempt === 1) return 3;
+    if (correctOnAttempt === 2) return 2;
+    return 1;
+  }
 
+  // 选择累积成结局：次数最多者胜；同分看谁最近被选过
+  function decideEnding(paths) {
+    const count = { A: 0, B: 0, C: 0, D: 0 };
+    const last = { A: -1, B: -1, C: -1, D: -1 };
+    (paths || []).forEach((p, i) => {
+      if (!(p in count)) return;
+      count[p]++;
+      last[p] = i;
+    });
+    const best = PATHS.slice().sort((a, b) => count[b] - count[a] || last[b] - last[a])[0];
+    return count[best] > 0 ? best : 'C';
+  }
+
+  function resolvePath(record, story) {
+    if (record && PATHS.includes(record.path)) return record.path;
+    const scene = story && story.scenes && story.scenes.find(s => s.id === (record && record.scene));
+    if (!scene || !Array.isArray(scene.choices)) return null;
+    const choice = scene.choices.find(c => c.text === record.text) || scene.choices[record.choice];
+    return choice && PATHS.includes(choice.path) ? choice.path : null;
+  }
+
+  function tasksOf(story) {
+    return ((story && story.scenes) || []).filter(s => s.task).map(s => s.task);
+  }
+
+  function computeReport(state, story) {
+    const results = (state && state.tasks) || {};
+    const rows = tasksOf(story).map(t => ({
+      id: t.id,
+      label: t.label || t.id,
+      exam: t.exam || '',
+      stars: results[t.id] ? Number(results[t.id].stars) || 0 : 0
+    }));
+    const stars = rows.reduce((sum, r) => sum + r.stars, 0);
+    const maxStars = rows.length * 3;
+    const paths = ((state && state.choices) || []).map(r => resolvePath(r, story)).filter(Boolean);
+    const endingKey = decideEnding(paths);
     return {
-      complete: true,
-      recognizedChoices,
-      dimensions,
-      totalScore,
-      grade: getGrade(totalScore),
-      personalityKey,
-      personalityLabel: LABELS[personalityKey],
-      traits
+      stars,
+      maxStars,
+      rows,
+      complete: rows.length > 0 && rows.every(r => r.stars > 0),
+      endingKey,
+      ending: (story && story.endings && story.endings[endingKey]) || null
     };
   }
 
-  return { computeReport, resolveChoice, getGrade, LABELS };
+  // 沿用现有 Worker 的 0–100 分字段：星星按比例换算
+  function leaderboardScore(stars, maxStars) {
+    if (!maxStars) return 0;
+    return Math.round(Math.max(0, Math.min(stars, maxStars)) / maxStars * 100);
+  }
+
+  return { checkAnswer, starsFor, decideEnding, resolvePath, computeReport, leaderboardScore, PATHS };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = ScoringSystem;

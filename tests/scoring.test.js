@@ -2,76 +2,105 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const ScoringSystem = require('../js/scoring.js');
+const S = require('../js/scoring.js');
 
 function loadStory() {
   const context = {};
   vm.createContext(context);
   vm.runInContext(fs.readFileSync('data/story.json', 'utf8') + ';this.loaded=storyData', context);
-  return context.loaded;
+  return JSON.parse(JSON.stringify(context.loaded)); // 转成本 realm 对象，便于 deepEqual
 }
-const storyData = loadStory();
-const sceneIds = ['prologue_01', 'chapter1_01', 'chapter1_02', 'chapter2_01', 'chapter3_01', 'chapter5_02'];
-function records(indexes) {
-  return indexes.map((choice, i) => {
-    const selected = storyData.scenes.find(s => s.id === sceneIds[i]).choices[choice];
-    return { scene: sceneIds[i], choice, text: selected.text, timestamp: i };
-  });
-}
+const story = loadStory();
+const byId = id => story.scenes.find(s => s.id === id);
+const choiceScenes = story.scenes.filter(s => s.choices);
 
-test('all 17 choices have valid scoring data', () => {
-  const choices = storyData.scenes.flatMap(s => s.choices || []);
-  const keys = ['historicalJudgment', 'revolutionaryWill', 'teamResponsibility'];
-  const traits = new Set(Object.keys(ScoringSystem.LABELS));
-  assert.equal(choices.length, 17);
-  for (const choice of choices) {
-    assert.deepEqual(Object.keys(choice.scores).sort(), keys.slice().sort());
-    Object.values(choice.scores).forEach(v => assert.ok(v >= 0 && v <= 100));
-    Object.entries(choice.endingTraits).forEach(([k, v]) => {
-      assert.ok(traits.has(k)); assert.ok(Number.isInteger(v) && v > 0);
+test('story v2 structure: 8 tasks, 7 choices, every next scene exists', () => {
+  assert.equal(story.version, 2);
+  const tasks = story.scenes.filter(s => s.task).map(s => s.task.id);
+  assert.deepEqual(tasks, ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']);
+  assert.equal(choiceScenes.length, 7);
+  for (const s of story.scenes) {
+    if (s.next) assert.ok(byId(s.next), `${s.id} -> ${s.next}`);
+    if (s.skipPrompt) assert.ok(byId(s.skipPrompt.skipTo));
+    for (const c of s.choices || []) {
+      assert.ok(S.PATHS.includes(c.path), `${s.id} path`);
+      assert.ok(c.aftermath.length >= 1 && c.aftermath.length <= 2);
+    }
+    for (const d of s.dialogues || []) assert.ok(d.text.length <= 50, `${s.id}: ${d.text}`);
+    if (s.archive) {
+      const a = s.archive;
+      assert.ok((a.textbook + a.why + a.think).length <= 120, `${s.id} archive too long`);
+    }
+  }
+  assert.ok(byId('chapter5_01').optional, 'trial scene is optional');
+  assert.ok(!byId('chapter5_01').task, 'trial scene is unscored');
+});
+
+test('every task answer is self-consistent and the key is accepted', () => {
+  for (const { task } of story.scenes.filter(s => s.task)) {
+    assert.ok(task.hint && task.explain && task.prompt, task.id);
+    if (task.type === 'single') assert.ok(task.answer >= 0 && task.answer < task.options.length);
+    if (task.type === 'order') assert.deepEqual([...task.answer].sort(), task.options.map((_, i) => i));
+    if (task.type === 'match') assert.equal(task.answer.length, task.left.length);
+    if (task.type === 'judge') assert.equal(task.answer.length, task.options.length);
+    assert.equal(S.checkAnswer(task, task.answer), true, task.id);
+  }
+});
+
+test('checkAnswer handles each task type', () => {
+  const t = id => story.scenes.find(s => s.task && s.task.id === id).task;
+  assert.equal(S.checkAnswer(t('T1'), 1), false);
+  assert.equal(S.checkAnswer(t('T0'), [2, 0, 1]), true, 'multi ignores order');
+  assert.equal(S.checkAnswer(t('T0'), [0, 1]), false, 'multi needs all');
+  assert.equal(S.checkAnswer(t('T0'), [0, 1, 2, 3]), false, 'multi rejects extras');
+  assert.equal(S.checkAnswer(t('T2'), [0, 2, 1]), false, 'order matters');
+  assert.equal(S.checkAnswer(t('T3'), [0, 1]), false);
+  assert.equal(S.checkAnswer(t('T4'), [true, true, true]), false, 'Rizal misconception');
+  assert.equal(S.checkAnswer(null, 0), false);
+});
+
+test('stars: 3 first try, 2 after hint, 1 after reveal; max 24', () => {
+  assert.equal(S.starsFor(1), 3);
+  assert.equal(S.starsFor(2), 2);
+  assert.equal(S.starsFor(3), 1);
+  const all = Object.fromEntries(['T0','T1','T2','T3','T4','T5','T6','T7'].map(id => [id, { stars: 3 }]));
+  const r = S.computeReport({ tasks: all, choices: [] }, story);
+  assert.equal(r.stars, 24);
+  assert.equal(r.maxStars, 24);
+  assert.equal(r.complete, true);
+  assert.equal(S.leaderboardScore(24, 24), 100);
+  assert.equal(S.leaderboardScore(12, 24), 50);
+});
+
+test('stars do not depend on choices, ending does not depend on stars', () => {
+  const tasks = { T0: { stars: 1 }, T1: { stars: 3 } };
+  const rec = (scene, i) => ({ scene, choice: i, text: byId(scene).choices[i].text });
+  const a = S.computeReport({ tasks, choices: [rec('prologue_01', 0)] }, story);
+  const b = S.computeReport({ tasks, choices: [rec('prologue_01', 2)] }, story);
+  assert.equal(a.stars, b.stars);
+  assert.notEqual(a.endingKey, b.endingKey);
+  assert.equal(a.complete, false);
+});
+
+test('ending ties go to the most recent path', () => {
+  assert.equal(S.decideEnding(['A', 'B']), 'B');
+  assert.equal(S.decideEnding(['B', 'A']), 'A');
+  assert.equal(S.decideEnding(['A', 'A', 'B']), 'A');
+  assert.equal(S.decideEnding([]), 'C');
+});
+
+test('all 2187 choice routes give a stable ending and all four are reachable', () => {
+  const seen = new Set();
+  const total = 3 ** choiceScenes.length;
+  for (let n = 0; n < total; n++) {
+    let k = n;
+    const choices = choiceScenes.map(s => {
+      const i = k % 3; k = Math.floor(k / 3);
+      return { scene: s.id, choice: i, text: s.choices[i].text };
     });
+    const r = S.computeReport({ tasks: {}, choices }, story);
+    assert.ok(story.endings[r.endingKey]);
+    seen.add(r.endingKey);
   }
-});
-
-test('uses text before stale old-save index', () => {
-  const found = ScoringSystem.resolveChoice(
-    { scene: 'prologue_01', choice: 0, text: '去市场打听消息' }, storyData
-  );
-  assert.equal(found.text, '去市场打听消息');
-});
-
-test('calculates approved grades and calibrated routes', () => {
-  assert.equal(ScoringSystem.computeReport(records([0, 2, 0, 0, 1, 1]), storyData).totalScore, 90);
-  assert.equal(ScoringSystem.computeReport(records([0, 0, 0, 0, 0, 2]), storyData).grade.grade, 'A');
-  assert.equal(ScoringSystem.getGrade(90).grade, 'S');
-  assert.equal(ScoringSystem.getGrade(80).grade, 'A');
-  assert.equal(ScoringSystem.getGrade(70).grade, 'B');
-  assert.equal(ScoringSystem.getGrade(60).grade, 'C');
-  assert.equal(ScoringSystem.getGrade(59.9).grade, 'D');
-});
-
-test('rejects a completely unrecognizedized save', () => {
-  const oldWarn = console.warn;
-  console.warn = () => {};
-  const report = ScoringSystem.computeReport([{ scene: 'missing', choice: 0, text: 'missing' }], storyData);
-  console.warn = oldWarn;
-  assert.equal(report.complete, false);
-  assert.equal(report.recognizedChoices, 0);
-  assert.equal(report.totalScore, null);
-});
-
-test('all 486 routes are stable and all six endings are reachable', () => {
-  const endings = new Set();
-  for (let a=0; a<3; a++) for (let b=0; b<3; b++) for (let c=0; c<3; c++)
-  for (let d=0; d<3; d++) for (let e=0; e<2; e++) for (let f=0; f<3; f++) {
-    const route = records([a,b,c,d,e,f]);
-    const first = ScoringSystem.computeReport(route, storyData);
-    const second = ScoringSystem.computeReport(route, storyData);
-    assert.equal(first.recognizedChoices, 6);
-    assert.ok(first.totalScore >= 0 && first.totalScore <= 100);
-    assert.equal(second.totalScore, first.totalScore);
-    assert.equal(second.personalityKey, first.personalityKey);
-    endings.add(first.personalityKey);
-  }
-  assert.deepEqual([...endings].sort(), Object.keys(ScoringSystem.LABELS).sort());
+  assert.deepEqual([...seen].sort(), ['A', 'B', 'C', 'D']);
 });
