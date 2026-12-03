@@ -68,8 +68,6 @@ test('stars: 3 first try, 2 after hint, 1 after reveal; max 24', () => {
   assert.equal(r.stars, 24);
   assert.equal(r.maxStars, 24);
   assert.equal(r.complete, true);
-  assert.equal(S.leaderboardScore(24, 24), 100);
-  assert.equal(S.leaderboardScore(12, 24), 50);
 });
 
 test('stars do not depend on choices, ending does not depend on stars', () => {

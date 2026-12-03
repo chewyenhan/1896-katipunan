@@ -203,7 +203,7 @@ class UISystem {
         <div class="save-row ${isCurrent ? 'save-current' : ''}">
           <div class="save-info">
             <div class="save-name">${this.escapeHtml(rec.playerName)}<span class="save-chapter">${title}</span></div>
-            <div class="save-meta">${rec.version === 2 ? `⭐ ${rec.stars || 0}` : '旧版进度'} · ${this.formatDate(rec.updatedAt)}${isCurrent ? ' · 当前' : ''}</div>
+            <div class="save-meta">${(rec.state && rec.state.version) === 2 ? `⭐ ${Object.values(rec.state.tasks || {}).reduce((n, t) => n + (Number(t && t.stars) || 0), 0)}` : '旧版进度'} · ${this.formatDate(rec.updatedAt)}${isCurrent ? ' · 当前' : ''}</div>
           </div>
           <div class="save-actions">
             <button class="save-enter" data-save-id="${rec.saveId}">进入</button>
@@ -387,16 +387,14 @@ class UISystem {
     box.innerHTML = `<p class="lb-status">正在保存成绩…</p>`;
 
     try {
-      const res = await fetch(`${base}/score`, {
+      const res = await fetch(`${base}/v2/score`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           playerId: saver.getPlayerId(),
           name: game.state.playerName || '革命者',
-          // 现有 Worker 只收 0–100 分：星星按比例换算；v2 标记用于和旧版成绩分开
-          score: ScoringSystem.leaderboardScore(report.stars, report.maxStars),
-          personality: `v2|${report.stars}|${report.ending ? report.ending.title : ''}`,
-          totalPlayTime: game.state.totalPlayTime || 0,
+          stars: report.stars,
+          ending: report.endingKey,
         }),
       });
       await res.json();
@@ -414,10 +412,10 @@ class UISystem {
       box.innerHTML = `<p class="lb-status">云端排行榜未启用</p>`;
       return;
     }
-    const lbRes = await fetch(`${base}/leaderboard`);
+    const lbRes = await fetch(`${base}/v2/leaderboard`);
     const lb = await lbRes.json();
-    // 只显示改版后（v2）的成绩；只显示昵称和星星
-    const rows = ((lb && lb.leaderboard) || []).filter(e => String(e.personality || '').startsWith('v2|'));
+    // 改版后的独立星星排行榜：只显示昵称和星星
+    const rows = (lb && lb.leaderboard) || [];
     const medal = ['🥇', '🥈', '🥉'];
     const me = saver.getPlayerId();
 
@@ -425,7 +423,7 @@ class UISystem {
       <div class="lb-row ${e.id === me ? 'lb-me' : ''}">
         <span class="lb-rank">${medal[i] || (i + 1)}</span>
         <span class="lb-name">${this.escapeHtml(e.name)}</span>
-        <span class="lb-score">⭐ ${Number(String(e.personality).split('|')[1]) || 0}</span>
+        <span class="lb-score">⭐ ${Number(e.stars) || 0}</span>
         <button class="lb-del" data-id="${this.escapeHtml(e.id)}" data-name="${this.escapeHtml(e.name)}" title="删除记录">×</button>
       </div>
     `).join('');
@@ -447,7 +445,7 @@ class UISystem {
       btn.onclick = async () => {
         const id = btn.dataset.id;
         const name = btn.dataset.name;
-        let url = `${base}/leaderboard?id=${encodeURIComponent(id)}`;
+        let url = `${base}/v2/leaderboard?id=${encodeURIComponent(id)}`;
         if (id === me) {
           if (!confirm(`确定删除「${name}」的排行榜记录吗？`)) return;
         } else {

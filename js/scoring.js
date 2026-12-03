@@ -81,13 +81,7 @@ const ScoringSystem = (() => {
     };
   }
 
-  // 沿用现有 Worker 的 0–100 分字段：星星按比例换算
-  function leaderboardScore(stars, maxStars) {
-    if (!maxStars) return 0;
-    return Math.round(Math.max(0, Math.min(stars, maxStars)) / maxStars * 100);
-  }
-
-  return { checkAnswer, starsFor, decideEnding, resolvePath, computeReport, leaderboardScore, PATHS };
+  return { checkAnswer, starsFor, decideEnding, resolvePath, computeReport, PATHS };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = ScoringSystem;
