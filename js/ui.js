@@ -234,6 +234,11 @@ class UISystem {
 
   closeSaveSelect() {
     if (this.saveSelect) this.saveSelect.classList.add('hidden');
+    // 从开始画面进来的（游戏尚未开始）：返回开始画面，而不是停在空白场景
+    if (!sceneManager.currentScene) {
+      if (saver.hasSave()) gameInstance.showStartMenu();
+      else gameInstance.showIntroduction();
+    }
   }
 
   chapterLabel(ch) {
@@ -349,7 +354,7 @@ class UISystem {
     document.getElementById('report-exam-mapping').innerHTML = `
       <h3>课堂复盘（不计分）</h3>
       <ol>${(storyData.review || []).map(q => `<li>${esc(q)}</li>`).join('')}</ol>
-      <p class="v2-exam">考纲 2.4.2.2 菲律宾宣传运动和卡地普南武装斗争 ｜ 初二笔记 2.2.2 西班牙殖民统治下的菲律宾</p>`;
+      <p class="v2-exam">出处：马来西亚华文独中教科书——初中历史第二册</p>`;
 
     this.revolutionReport.classList.remove('hidden');
     this.revolutionReport.querySelector('.report-content').scrollTop = 0;

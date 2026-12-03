@@ -24,9 +24,8 @@ class CardSystem {
 
   sfx() { try { audio.playSFX('click'); } catch (e) {} }
 
-  examLine(task) {
-    const note = task && task.exam ? `初二笔记 ${this.esc(task.exam)} ｜ ` : '';
-    return `<div class="v2-exam">${note}考纲 2.4.2.2 菲律宾宣传运动和卡地普南武装斗争</div>`;
+  examLine() {
+    return '<div class="v2-exam">📘 出处：马来西亚华文独中教科书——初中历史第二册</div>';
   }
 
   // 延伸幕：进入 / 跳过

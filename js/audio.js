@@ -72,17 +72,26 @@ class AudioSystem {
   }
 
   // 播放对话语音（预生成 mp3；文件缺失时回调 onError 以回退浏览器 TTS）
+  //   只在文件真的读不到时才回退；被下一句或"继续"打断（AbortError）属正常，不能回退，
+  //   否则浏览器机器朗读会在后台接着念，变成杂音。
   playVoice(src, onError) {
     const el = document.getElementById('voice-audio');
     if (!el) return;
+    const token = this.voiceToken = (this.voiceToken || 0) + 1;
+    const fallback = () => {
+      if (token !== this.voiceToken) return; // 已换到别的句子
+      if (onError) onError();
+    };
     el.src = src;
     el.volume = this.voiceVolume;
-    el.onerror = () => { if (onError) onError(); };
-    el.play().catch(() => { if (onError) onError(); });
+    el.onerror = () => { if (el.error && el.error.code === 4) fallback(); };
+    el.play().catch(e => { if (e && e.name === 'NotSupportedError') fallback(); });
   }
 
   // 停止对话语音
   stopVoice() {
+    this.voiceToken = (this.voiceToken || 0) + 1; // 作废尚未发生的回退
+    try { if (typeof tts !== 'undefined') tts.stop(); } catch (e) {}
     const el = document.getElementById('voice-audio');
     if (el) {
       el.pause();

@@ -34,6 +34,7 @@ class Game {
         <p>菲律宾独立运动沉浸体验</p>
         <button id="btn-pick-save">📜 选择进度（${saver.getRecords().length}）</button>
         <button id="btn-new-game">新的冒险</button>
+        <p class="app-credit">v2.0.0 · 2026-12-03<br>背景音乐：Kevin MacLeod（incompetech.com），CC BY 4.0<br>© 2026 华联中学 Hua Lian High School · CHEW YEN HAN</p>
       </div>
     `;
     document.body.appendChild(menu);
@@ -64,6 +65,7 @@ class Game {
         </div>
         <input type="text" id="player-name-input" placeholder="请输入昵称（不要用真实姓名）" maxlength="20">
         <button id="btn-start-game">开始革命</button>
+        <p class="app-credit">v2.0.0 · 2026-12-03<br>背景音乐：Kevin MacLeod（incompetech.com），CC BY 4.0<br>© 2026 华联中学 Hua Lian High School · CHEW YEN HAN</p>
       </div>
     `;
     document.body.appendChild(intro);
