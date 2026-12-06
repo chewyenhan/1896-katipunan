@@ -417,7 +417,7 @@ class UISystem {
       box.innerHTML = `<p class="lb-status">云端排行榜未启用</p>`;
       return;
     }
-    const lbRes = await fetch(`${base}/v2/leaderboard`);
+    const lbRes = await fetch(`${base}/v2/leaderboard?me=${encodeURIComponent(saver.getPlayerId())}`);
     const lb = await lbRes.json();
     // 改版后的独立星星排行榜：只显示昵称和星星
     const rows = (lb && lb.leaderboard) || [];
@@ -425,15 +425,15 @@ class UISystem {
     const me = saver.getPlayerId();
 
     const rowsHTML = rows.slice(0, 10).map((e, i) => `
-      <div class="lb-row ${e.id === me ? 'lb-me' : ''}">
+      <div class="lb-row ${e.me ? 'lb-me' : ''}">
         <span class="lb-rank">${medal[i] || (i + 1)}</span>
         <span class="lb-name">${this.escapeHtml(e.name)}</span>
         <span class="lb-score">⭐ ${Number(e.stars) || 0}</span>
-        <button class="lb-del" data-id="${this.escapeHtml(e.id)}" data-name="${this.escapeHtml(e.name)}" title="删除记录">×</button>
+        <button class="lb-del" data-ref="${this.escapeHtml(e.ref)}" data-mine="${e.me ? '1' : ''}" data-name="${this.escapeHtml(e.name)}" title="删除记录">×</button>
       </div>
     `).join('');
 
-    const myIndex = rows.findIndex(e => e.id === me);
+    const myIndex = rows.findIndex(e => e.me);
     const myRank = myIndex >= 0 ? myIndex + 1 : '-';
 
     box.innerHTML = `
@@ -444,19 +444,19 @@ class UISystem {
     this.bindLeaderboardDelete(box, base, me);
   }
 
-  // 删除按钮：删自己的记录免密码（playerId 随机不可猜）；删别人的需管理密码（教师用）
+  // 删除按钮：删自己的记录用本机 playerId；删别人的凭 ref＋管理密码（教师用）
   bindLeaderboardDelete(box, base, me) {
     box.querySelectorAll('.lb-del').forEach(btn => {
       btn.onclick = async () => {
-        const id = btn.dataset.id;
         const name = btn.dataset.name;
-        let url = `${base}/v2/leaderboard?id=${encodeURIComponent(id)}`;
-        if (id === me) {
+        let url;
+        if (btn.dataset.mine) {
           if (!confirm(`确定删除「${name}」的排行榜记录吗？`)) return;
+          url = `${base}/v2/leaderboard?id=${encodeURIComponent(me)}`;
         } else {
           const pwd = prompt(`删除「${name}」的记录需要管理密码（教师用）：`);
           if (!pwd) return;
-          url += `&admin=${encodeURIComponent(pwd)}`;
+          url = `${base}/v2/leaderboard?ref=${encodeURIComponent(btn.dataset.ref)}&admin=${encodeURIComponent(pwd)}`;
         }
         try {
           const res = await fetch(url, { method: 'DELETE' });

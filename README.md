@@ -17,7 +17,7 @@
 
 ## 教师资料
 
-配套教学资源在 [docs/dongzong/](docs/dongzong/)：
+配套教学资源在 [docs/dongzong/](docs/dongzong/)（Markdown）；可打印的 Word 版在 [docs/dongzong/word/](docs/dongzong/word/)：
 
 | 文件 | 内容 |
 |---|---|
